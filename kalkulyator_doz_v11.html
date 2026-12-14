@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#667eea">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEwUlEQVR42u3dz24bVRzF8blW3wQStVsghWXLC8AC2rChJK0QMUE2dtjyAtRp5ComdFW2IPGnpd1B/+6gbEEUXoCXMJsWIUUhrcd37sy9n69mV7VOzz1zzu/e2J7w/qd/V8CinKjmcypgYXokQL0EqiQQalUYEaDCoMIggWAbD0ggMBAM0SjBQIF/oMKgwtDVbTwRIIFgBgIDocQZSIVBAoGBYBeGEmcgIqCGgQIHwQwEBkJXZyAVBgkEBoIKgwQCni+BnANBAiHhDEQEqDCkMlCgwSFmn71w1B/1P/mLPv8lbO38SYVjfcNJRxto/JgKs8svLvYX+8XffqUbaGHrsNG/2/h5sddS3PPUhYVqGLbGfxQZPCsx/tn+zuPyEqi82yaSe574sjAxi6uw2WQlbrZNVorS068yoMKevbwmq00MWJNVFZZjee2uNnZfznZXVRjwDAeJ/Y9/K+H/ub97svkX/XD0e/bCejtHTArQtogK279ysqjXbTaBRJAUkkBwDhTr2r9yKml7nspbXhWmxVQYDNESqLMG4h/+UWFQYSKomwbyvLDYBBUGqDAVJoHQym28BIodQBIIYCAYog3RbZyBLDD/SCAOMgOBgVDeEB2cA0UmOAcCGAhx8nV761Gbf76rs5cs0kf9XxmIb/J0Utje+qVl1nmZUY6z0SMGYp1MbNSWT6ZyzyL3WwsWLmx/8HNiIT5/hRtqRVHSDulxT+ejKKmGPe7hoTp4S2suJFrHXqiqJNfVgzWLvswQOlhLso5pvuZ3yj0RmB6s+ZpfdIwE50DTg9N0jxZCp31DGeqO0zlv46dfvGqFc1LYpzJkUE0DcRAHdaXCptdes7aZ6SyBhJAZCOlKzEEi6iVQEEE50tiySiCYgZBuBrIL4yAVhnQ0+n6gwaWHFG+AwaWHja2pGUh9qTAUUmFVNR9cfED0uP118UGTC6rC9FfXKmywKYTy0dY5kPypl0BJPkw03LxvqZfOcPN+is+FzedJruHGPUu+TPds3Euyjrbx6Ow5kBDKQMle2u8nGm7ctfy13XM34QqGwYU7bVBh7/oZVnhu67yX/vbr0YJ76hAGF35qlS57188yx3HWudOeH6Z1BmKjrljnqYHe/bHNku19+TrfDFt5k3fDQBlYsM3Ln88QjY7ieWHxQ97zwgAGQpwK836g+HhuPPhHAnGQGQgMhOxmIBUWu8FUGGCINkRLILQvgYIAikxwDgQVpsIQaxtPBAGkwjhIhUECobgEMgPxjwr7X0bv3C721VWY/JFAyNxA8yr7a7R+K01/rd/KXlvPC4tICdqWUmHj9R+yf0VDtPHZDNTia3z+ZnPxc/5mIaqWtQtrxkNNOlWFKS8V1q0iO3cjbvycu1GUniUeJMbzUGx3tvGoYvT2d8U2zeSrN5Znne/L1LDoX2Usa9WLdU9VVWH01reG3snXby5onYLzm4Fq2Yh1nhhozECHuHy0k3b45pCBvqECFsZbWmEXhpQJJIIggZBwBpJAkEBgIKgwSCCAgdBchflcGGrOQERAHQNxEMxAYCB0dQZSYZBAYCDYhaHEGYgIkEAwA6GTCeR5YVBhUGFgIJS5jVdhkEAwREMCocQZiAhQYVBh6GQCBRqgBv8AgEYxRrF2NAEAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Дозировки">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItCa0LDQu9GM0LrRg9C70Y/RgtC+0YAg0LTQvtC30LjRgNC+0LLQvtC6IiwgInNob3J0X25hbWUiOiAi0JTQvtC30LjRgNC+0LLQutC4IiwgImRlc2NyaXB0aW9uIjogItCg0LDRgdGH0ZHRgiDQtNC+0Lcg0LvQtdC60LDRgNGB0YLQsiDQv9C+INC80LDRgdGB0LUg0YLQtdC70LAiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzY2N2VlYSIsICJ0aGVtZV9jb2xvciI6ICIjNjY3ZWVhIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUFBQUFEQUNBSUFBQURkdnZ0UUFBQUV3VWxFUVZSNDJ1M2R6MjRiVlJ6RjhibFczd1FTdFZzZ2hXWExDOEFDMnJDaEpLMFFNVUUyZHRqeUF0UnA1Q29tZEZXMklQR25wZDFCLys2Z2JFRVVYb0NYTUpzV0lVVWhyY2QzN3N5OW42OW1WN1ZPenoxenp1L2UySjd3L3FkL1Y4Q2luS2ptY3lwZ1lYb2tRTDBFcWlRUWFsVVlFYURDb01JZ2dXQWJEMGdnTUJBTTBTakJRSUYvb01LZ3d0RFZiVHdSSUlGZ0JnSURvY1FaU0lWQkFvR0JZQmVHRW1jZ0lxQ0dnUUlId1F3RUJrSlhaeUFWQmdrRUJvSUtnd1FDbmkrQm5BTkJBaUhoREVRRXFEQ2tNbENnd1NGbW43MXcxQi8xUC9tTFB2OGxiTzM4U1lWamZjTkpSeHRvL0pnS3M4c3ZMdllYKzhYZmZxVWJhR0hyc05HLzIvaDVzZGRTM1BQVWhZVnFHTGJHZnhRWlBDc3gvdG4renVQeUVxaTgyeWFTZTU3NHNqQXhpNnV3MldRbGJyWk5Wb3JTMDY4eW9NS2V2YndtcTAwTVdKTlZGWlpqZWUydU5uWmZ6blpYVlJqd0RBZUovWTkvSytIL3ViOTdzdmtYL1hEMGUvYkNlanRIVEFyUXRvZ0syNzl5c3FqWGJUYUJSSkFVa2tCd0RoVHIycjl5S21sN25zcGJYaFdteFZRWURORVNxTE1HNGgvK1VXRlFZU0tvbXdieXZMRFlCQlVHcURBVkpvSFF5bTI4QklvZFFCSUlZQ0FZb2czUmJaeUJMREQvU0NBT01nT0JnVkRlRUIyY0EwVW1PQWNDR0FoeDhuVjc2MUdiZjc2cnM1Y3Mwa2Y5WHhtSWIvSjBVdGplK3FWbDFubVpVWTZ6MFNNR1lwMU1iTlNXVDZaeXp5TDNXd3NXTG14LzhITmlJVDUvaFJ0cVJWSFNEdWx4VCtlaktLbUdQZTdob1RwNFMyc3VKRnJIWHFpcUpOZlZneldMdnN3UU9saExzbzVwdnVaM3lqMFJtQjZzK1pwZmRJd0U1MERUZzlOMGp4WkNwMzFER2VxTzB6bHY0NmRmdkdxRmMxTFlwekprVUUwRGNSQUhkYVhDcHRkZXM3YVo2U3lCaEpBWkNPbEt6RUVpNmlWUUVFRTUwdGl5U2lDWWdaQnVCcklMNHlBVmhuUTArbjZnd2FXSEZHK0F3YVdIamEycEdVaDlxVEFVVW1GVk5SOWNmRUQwdVAxMThVR1RDNnJDOUZmWEtteXdLWVR5MGRZNWtQeXBsMEJKUGt3MDNMeHZxWmZPY1BOK2lzK0Z6ZWRKcnVIR1BVdStUUGRzM0V1eWpyYng2T3c1a0JES1FNbGUydThuR203Y3RmeTEzWE0zNFFxR3dZVTdiVkJoNy9vWlZuaHU2N3lYL3ZicjBZSjc2aEFHRjM1cWxTNTcxODh5eDNIV3VkT2VINloxQm1LanJsam5xWUhlL2JITmt1MTkrVHJmREZ0NWszZkRRQmxZc00zTG44OFFqWTdpZVdIeFE5N3p3Z0FHUXB3SzgzNmcrSGh1UFBoSEFuR1FHUWdNaE94bUlCVVd1OEZVR0dDSU5rUkxJTFF2Z1lJQWlreHdEZ1FWcHNJUWF4dFBCQUdrd2poSWhVRUNvYmdFTWdQeGp3cjdYMGJ2M0M3MjFWV1kvSkZBeU54QTh5cjdhN1IrSzAxL3JkL0tYbHZQQzR0SUNkcVdVbUhqOVIreWYwVkR0UEhaRE5UaWEzeitablB4Yy81bUlhcVd0UXRyeGtOTk9sV0ZLUzhWMXEwaU8zY2pidnljdTFHVW5pVWVKTWJ6VUd4M3R2R29ZdlQyZDhVMnplU3JONVpubmUvTDFMRG9YMlVzYTlXTGRVOVZWV0gwMXJlRzNzblhieTVvbllMem00RnEyWWgxbmhob3pFQ0h1SHkwazNiNDVwQ0J2cUVDRnNaYldtRVhocFFKSklJZ2daQndCcEpBa0VCZ0lLZ3dTQ0NBZ2RCY2hmbGNHR3JPUUVSQUhRTnhFTXhBWUNCMGRRWlNZWkJBWUNEWWhhSEVHWWdJa0VBd0E2R1RDZVI1WVZCaFVHRmdJSlM1alZkaGtFQXdSRU1Db2NRWmlBaFFZVkJoNkdRQ0JScWdCdjhBZ0VZeFJyRjJOQUVBQUFBQVNVVk9SSzVDWUlJPSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiwgInB1cnBvc2UiOiAiYW55In0sIHsic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBSUFBQUI3R2tPdEFBQUxYMGxFUVZSNDJ1M2R1M0ljUlJ1QTRXbHE3Z1J6RERrWWgwREtNUUFmQ0xBdEtMRFdkcTI4d2lrM0FMSmRjc2xnUjVEWkVIQ0dDR3hzU0RpRm5Ma0JibUlKaUZUSWFIYzFzOU5mOS9QVWhuL1ZqN3FtKzUxdk5DdW5WMTcvdXdHZ1BtMHpuVm9GZ0FyZFlRa0FCQUFBQVFCQUFBQVFBQUFFQUlEZzJxYnhHaWlBQ1FBQUFRQ2diSzBuUUFBbUFBQUVBQUFCQUtCSVhnTUZNQUVBSUFBQUNBQUFBZ0NBQUFBUW5XOENBMVFiQUFVQXFKSkhRQUFDQUlBQUFDQUFBQWdBQUFJQVFIUmVBd1V3QVFCUTF3UmdBQUNvTXdESkdnQlV5U01nQUFFQVFBQUFLSjdYUUFGTUFBQUlBQUFDQUlBQUFGQVEzd1FHTUFFQVVOY0VZQVFBTUFFQUlBQUFDQUFBQWdDQUFBQWdBQUFFNURWUWdHb0Q0UHdIcUpKSFFBQUNBSUFBQUNBQUFBZ0FBQVh4R2lpQUNRQUFBUUJBQUFBb2syOENBNWdBQUJBQUFJclhKcytBQUV3QUFBZ0FBQUlBZ0FBQUlBQUFDQUFBQWJYTjFHdWdBQ1lBQUFRQUFBRUFRQUFBRUFBQUJBQUFBUUFnaUxieDU2QUJUQUFBMURRQkdBQUFUQUFBQ0FBQUFnQ0FBQUJRREsrQkFwZ0FBQkFBQUFRQUFBRUFvQ0MrQ1F4Z0FnQ2dyZ25BQ0FCZ0FnQkFBQUFvWEp1c0FVQ2RBYkFFVk9MU0czZk8vajhlbmYzTGlsRzh0UHJhbjFZQko3NGVJQURnMEJjREtnckFIMWFCK09mK3Z1WC9uNDdPdW5raWVnRFdCWURJUi8rYis0YjlEeGlab1JFQXFPcmNWd0lFQUJ6OU1rQlV2Z2lHMDcrdS8wSXdBZURvTndvZ0FBS0FvMThHcURVQXYxc0ZNajc5NzRyK0k0eThhVTJ1L0E0QXA3K2ZBaE1BT0RTTkFwZ0F3T252NTZLQ0NXQmlBaUNuVTNLajhGTnk1TFVMVEFCUTRlbGZ5YytJQUlDVFVRUElXbHFkL0dZVnlPQk12THUySDNuay9RdE1BRkRoNlYvdFQ0MEFnSE5RQXhBQW5QNVdBQVFBWjU5MUFBRUFRQUJ3MjJzMW9COXA5Y3l2Vm9GbG4zZm43ckVJL3pYeVRqWW1BSnorVmdZRUFBQUJ3RTJ1OVFFQkFFQUFjSHRybFVBQWNLNVpLNWhIbTVxcFZZRGMySmlZQUNqRTFybDdMWUlWUXdBQXlFSnIwSVJNMlp1WUFJaHU2N3luR2RZTkFRQkFBSEFiaTlWaldLMEhqWkEzT3hRVEFBQUNRQlJiNSsrekNOWVFBUUJBQUFBUUFBQ0dra2JqbjYwQ2ZkaTY0T0YxWjA2dS9XSVI2SnpYUUNFRSs1VHVlUVFFSUFBQUNBQUFBZ0NMMkxwd3YwV3duZ2dBQUFJQWdBQUFNQ3pmQTRBb2JGVTZENENMQ3B6L1ZNa2pJQUFCQUVBQUFCQUFBQVFBZ0lKNERSU2lzRlV4QVFBZ0FBQXNyRTNXQUNLd1ZlaytBSjRyUWd5MktsM3pDQWhBQUFDb2lkZEFJUXBiRlJNQUFBSUFnQUFBSUFBQUNBQUFBZ0RBTm0wejlXNFpSR0NyWWdJQVFBQUFFQUFBQkFBQUFRQkFBQURZemw4RGhTaHNWVXdBQUFnQUFBdnpid0pERUxZcUpnQUFCQUFBQVFCZ1RsNERoU2hzVlV3QUFBZ0FBQUlBZ0FBQUlBQUEzSTV2QWtNUXRpcWRCeUM1ckNBQ1c1WE9lUVFFSUFBQUNBQUFBZ0NBQUFBZ0FBQkU1NitCUWhTMktoMUxwMFkvV29Wd0xtNDlZQkhJemVtVFAxbUVhQUZZRllBSUovNGxKejdSZWpEU0F3SEFvWThZaUlFQTROeEhDU3lDQU9Eb1J3WVFBT2UrY3g4bFlLQUEvR0FWaGp2Nkg3UUljTnE3aUFQeFJUQ25QOWdMSmdCYzdtQVVFQUFjL1NBRHhmTUl5T2tQZGtxMUFaZzJQa3Y0dUtaaHZnWTROL3IvcEZNblBBTHErVkoreTlFUGl6NE84cDU2ejQrQWRMREhqOU1mOW56LzVDVHA2K04zQUwxZXV3OVpCTENQY3A0QWNOV0MzU1FBdUY3Qm5oSUFYS2xnWndrQXJsR3d2d1FBVnlmWVpRS0E2eExzdGREU3FWZS9zd29kWEpGdlAyd1JZSmxPbi9qZUlwZ0FBQkFBdC85ZzN6RjdBRkxUK096bDR5cUVBUnZnQ05yTHh3U3dKNXRPZjdBSFBRSUNRQURjZWdCMllnQnQwMHl0QWhDY2M4d0VzTlNianYwV0FleEhBWEMxQVhabFBLM0pDU2lFMDh3RTBQdU54bVUzR21CdkNnQUFBZ0JBdUFCTWZXYi9tREVoWjV1WDl6dW1aditZQUFBOEFtTDNtNHRITEFMWXB3SUFnQUFBSUFEbVNzQnVqY0kzZ1lFU09kbG1Db0IxQWhTZ1NoNEJBUWdBdDdkNTVZQkZBSHRXQUFBUUFBQUVBQUFCQUNCR0FQeEp2TjMrQXFqZkprRkFtMWNPT0w3OE5WQUFkdUNid0VDNW5HKzdQUUlDUUFBQUVBQUFCQUNBQXJYSmIwbUFRam5mVEFBQUNBQUFBZ0FnQUFEVXlEZUJnWEk1MzB3QUFPdzBBVWdrWUFRd0FiQ2o4Y3ZmV2dTd2N3VUFBQUVBUUFBQUVBQUFCS0FnZnBzRTlteDV2QVlLRk1uSk5rc0FyQkxnL0srU1IwQUFBc0QvR3IvMGpVVUF1MVVBQUJBQUFBVEFYQW5ZcDRGNERSUW9qRFBOQk5EWHpjVXRpd0IycUFBQUlBQUF4QXZBdFBHWjZ6TmVNV05DanNZcnR4eFFjMzFNQUFBZUFUSFhqUVpnVjhZUGdFRm9rYzk0NWFhckI3STUvVzg2bEJiNG1BQUFQQUppa1pzT3dFNFVBQUJpQlNBMWpjL0NuelczSGpDb3RaV2JEcUtGUHlhQURxNC9pd0IybjBkQXJrTEF2Z3VqYmFiK2NoNFFrTFBMQkpETHpjanhyeTBDMkhFQzRJb0U3RFVCY0YwQ2Rwa0F1RG9CKzBzQVhLT0FuU1VBcmxUQW5oSUExeXRnTnkwNUFQNG1hbCtmdGVNM1hHR3c1OVAvaHNQRW40T09lKzBDZGxDTzB2am9kYXV3QkJmZWVkUWl3QnhIL3pGSC96SWVBZUZxQnZ0RkFIQk5nNTFTRFkrQUJ1QnhFRGo2QlVBR0FFZi9ZTHdHT3R4TG9zZWtGLzQ5L2E4N0VBYjVwUEhScjF4L1E0OENqMWtFS2o3NkdmSVJrQUFvQVRqM0JRQVpBRWUvQUtBRTROd3ZQUUF2Q2tDRUdMd3JCa1E3OUwxaEtBRG9BVTU4c2czQWwxYUJIaEwxdUVYbytuaDFyMGJIL0NrSUFBRUFRQUFBRUFBQUJBQUFBUUFndWpZMVU2c0ErYk5WNlQ0QUxpcUl3VmFsYXg0QkFRZ0FBQUlBZ0FBQUlBQUFGS1QxYmdFRVlhdGlBZ0JBQUFBUUFBRG00NXZBRUlTdGlna0FBQUVBWUhGZUE0VW9iRlZNQUFBSUFBQUNBSUFBQUNBQUFBZ0FBTnUwemRTN1pSQ0JyWW9KQUFBQkFFQUFBQkFBQUFRQUFBRUFZRHQvRFJTaXNGVXhBUUFnQUFBc3pMOEpERUhZcW5RZWdHUU5JQUpibGM1NUJBUWdBQURVeEd1Z0VJV3RpZ2tBQUFFQVFBQUFFQUFBQkFDQTIvRk5ZQWpDVnFYN0FMaXNRQUdva2tkQUFBSUFnQUFBSUFBQUNBRE1iUExDRnhiQmVpSUFBQWdBQU5ud1BRQUl3VDZsandDNHJzRDVUNVU4QXFJdmt5T2ZXd1FyaVFBQUlBQUFDQUFBQWtDWlBMeTJodVRNYTZDUU9Uc1VFd0FBQWtBZ2t5T2ZXUVNyaHdBQWtKRjA1dENuVm9HK25idjZoRVdZKy9iL3NOdC9UQUFBQ0FBQVhVbVRRNTlZQlpaZzQrcVRGbUYyNjRjOW04VUVBSUFBNEpiV1dvRUE0Rnl6U2lBQUFBZ0FibSt0RHdnQUFMdElrNE1mV3dXV2JPUGFVeFpoaDl0LzcyUmpBc0JKWjAxQUFIRGVXUTBRQUFBRUFMZTkxZ0VFQUdlZkZRQUJ3QW5vWjRkNXBNbkJqNndDZzl1NDluUjlwNzgzc0RFQlFIMm5vZE1mQVlBYXowU25QNWxJaytjOUFpSWpHKzhWL2l4bzNYZnZNUUZBaGVlajB4OEJnQnBQU2FjL3VmRUlpSHdWOHpqSTBVKzJBZmpRS3BCeEE1NkpmL3E3eHlKVEhnSGg5UFRmandrQWpBS09mZ1FBWk1EUlQvRThBc0p0dGRNZkV3QVlCUno5MUJXQTV3U0F5Q1Y0ZitBU3JIdVJtc2dCK01BcUVEOER6dzV4OUx0NVFnQ2dwaEk0OXhFQXFDZ0dEbjBFQUdycGdST2ZLZ0t3TGdBQVZmSTlBQUFCQUtBbWJkTk1yUUtBQ1FDQWVpWUFBd0NBQ1FBQUFRQkFBQUFRQUFDSzRUVlFBQk1BQUFJQWdBQUFJQUFBRk1RM2dRRk1BQURVTlFFWUFRQk1BQUFJQUFBQ0FJQUFBQ0FBQUFnQUFBSUFRQlJ0TS9VOUFBQVRBQUFDQUlBQUFDQUFBQWdBQUFJQVFEeHQ4dWVnQVV3QUFBZ0FBSVh6YndJRG1BQUFFQUFBQkFDQU1yV05Yd0lBbUFBQUVBQUFCQUFBQVFCQUFBQ0l6VGVCQWFvTmdBSUFWTWtqSUFBQkFFQUFBQkFBQUFRQUFBRUFJRHF2Z1FLWUFBQ29hd0l3QUFDWUFBQVFBQUFFQUFBQkFLQVlYZ01GTUFFQUlBQUFDQUFBWldxVE5RQ29Nd0IrQnd4UUo0K0FBS3FkQUl3QUFDWUFBQVFBQUFFQVFBQUFFQUFBQkFDQWdMd0dDbEJ0QUp6L0FGWHlDQWhBQUFBUUFBQUVBQUFCQUtBZ1hnTUZNQUVBSUFBQUNBQUFaZkpOWUFBVEFBQUNBRUR4dkFZS1lBSUFRQUFBRUFBQUJBQUFBUUJBQUFBSXFVM1dBS0JLL3dBYzhrSlFRajk1WHdBQUFBQkpSVTVFcmtKZ2dnPT0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSJ9XX0=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+<title>Калькулятор дозировки лекарств — ПОЛНАЯ БАЗА</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+button, label, .category-header, .search-result-item, .drug-option, .color-option, .clear-selection, .categories-toggle, .calculate-btn, .settings-btn {
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+body.dark-theme { background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%); }
+
+.container {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 800px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+.dark-theme .container { background: #2d2d3a; color: #e0e0e0; }
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 20px 30px;
+    text-align: center;
+    position: relative;
+}
+.dark-theme .header { background: linear-gradient(135deg, #4a4a6a 0%, #2d2d4a 100%); }
+.header h1 { font-size: 24px; margin-bottom: 6px; }
+.header p { opacity: .92; font-size: 12px; line-height: 1.4; }
+
+.settings-btn {
+    position: absolute; right: 16px; top: 18px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.2); border: none; color: #fff;
+    font-size: 20px; display: flex; align-items: center; justify-content: center;
+}
+
+/* Панель настроек */
+.settings-panel {
+    display: none;
+    background: #f8f9ff;
+    padding: 20px;
+    border-bottom: 1px solid #e0e4ff;
+}
+.settings-panel.show { display: block; }
+.dark-theme .settings-panel { background: #26263a; border-bottom-color: #3a3a55; }
+.settings-panel h2 { font-size: 16px; margin-bottom: 14px; }
+.setting-item { margin-bottom: 14px; }
+.setting-item label { display: block; font-size: 13px; margin-bottom: 5px; color: #555; }
+.dark-theme .setting-item label { color: #aaa; }
+.setting-item select {
+    width: 100%; padding: 12px; border: 1px solid #d5d9f5; border-radius: 10px;
+    background: #fff; font-size: 16px; min-height: 44px;
+}
+.dark-theme .setting-item select { background: #3a3a52; color: #eee; border-color: #4a4a66; }
+.color-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.color-option {
+    width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent;
+    display: inline-block;
+}
+.color-option.selected { border-color: #333; }
+.dark-theme .color-option.selected { border-color: #fff; }
+.save-settings-btn {
+    width: 100%; padding: 13px; border: none; border-radius: 10px;
+    background: #667eea; color: #fff; font-size: 16px; min-height: 48px;
+}
+
+.content { padding: 20px; }
+
+/* Поиск */
+.search-container { position: relative; margin-bottom: 14px; }
+.search-box {
+    width: 100%; padding: 13px 16px; border: 2px solid #e0e4f5; border-radius: 12px;
+    font-size: 16px; min-height: 48px; outline: none;
+}
+.search-box:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,.2); }
+.dark-theme .search-box { background: #3a3a52; color: #eee; border-color: #4a4a66; }
+.search-results {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px;
+    background: #fff; border: 1px solid #e0e0e0; border-radius: 10px;
+    max-height: 300px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15); z-index: 100;
+}
+.dark-theme .search-results { background: #3a3a52; border-color: #4a4a66; }
+.search-results.show { display: block; }
+.search-result-item {
+    padding: 12px 14px; min-height: 48px; display: flex; flex-wrap: wrap;
+    align-items: center; gap: 4px 10px; border-bottom: 1px solid #f0f0f0;
+}
+.search-result-item:last-child { border-bottom: none; }
+.dark-theme .search-result-item { border-bottom-color: #4a4a66; }
+.search-result-name { font-weight: 600; }
+.search-result-cat { font-size: 11px; color: #888; background: #f0f2fa; padding: 2px 8px; border-radius: 10px; }
+.dark-theme .search-result-cat { background: #4a4a66; color: #bbb; }
+.search-result-dose { font-size: 13px; width: 100%; }
+
+/* Категории */
+.categories-toggle {
+    width: 100%; padding: 13px 16px; border: 2px solid #e0e4f5; border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff; font-size: 15px; font-weight: 600; min-height: 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    text-align: left;
+}
+.categories-container {
+    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+    margin-top: 10px;
+}
+.categories-container.show {
+    max-height: 70vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid #e8eaf5; border-radius: 12px;
+}
+.dark-theme .categories-container { border-color: #3a3a55; }
+.category-item { border-bottom: 1px solid #f0f0f5; }
+.dark-theme .category-item { border-bottom-color: #3a3a55; }
+.category-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px; min-height: 52px; font-weight: 600; font-size: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+.category-arrow { transition: transform .25s; font-size: 12px; }
+.category-header.active .category-arrow { transform: rotate(180deg); }
+.category-count {
+    background: rgba(255,255,255,.25); padding: 2px 9px; border-radius: 10px; font-size: 12px;
+}
+.drug-list { display: none; background: #fafbff; }
+.dark-theme .drug-list { background: #26263a; }
+.drug-list.show { display: block; }
+.drug-option {
+    display: block; padding: 13px 16px 13px 20px; min-height: 52px;
+    border-bottom: 1px solid #f0f0f5; font-size: 14px; line-height: 1.4;
+}
+.dark-theme .drug-option { border-bottom-color: #3a3a55; }
+.drug-option:last-child { border-bottom: none; }
+.drug-option.selected { background: #eef0ff; }
+.dark-theme .drug-option.selected { background: #3a3a55; }
+.drug-name { font-weight: 600; margin-right: 8px; }
+.drug-dose { font-size: 12px; }
+.reanimation-badge {
+    background: #ff4757; color: #fff; font-size: 10px; padding: 2px 8px;
+    border-radius: 10px; margin-left: 6px;
+}
+
+/* Ввод */
+.inputs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.input-item label { display: block; font-size: 13px; margin-bottom: 5px; color: #555; }
+.dark-theme .input-item label { color: #aaa; }
+.input-item input {
+    width: 100%; padding: 12px; border: 2px solid #e0e4f5; border-radius: 10px;
+    font-size: 16px; min-height: 48px; outline: none;
+}
+.input-item input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,.2); }
+.dark-theme .input-item input { background: #3a3a52; color: #eee; border-color: #4a4a66; }
+
+.selected-drug {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #eef0ff; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+    gap: 10px; flex-wrap: wrap;
+}
+.dark-theme .selected-drug { background: #3a3a55; }
+.clear-selection {
+    background: #ff6b6b; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; min-height: 40px;
+}
+
+.calculate-btn {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff; font-size: 17px; font-weight: 600; min-height: 52px;
+}
+
+.error-message {
+    display: none; background: #ffe3e3; color: #c0392b; padding: 12px 14px;
+    border-radius: 10px; margin-top: 12px; font-size: 14px;
+}
+.error-message.show { display: block; }
+
+/* Результаты */
+.result-card {
+    display: none; background: #f8f9ff; border-radius: 12px; padding: 18px; margin-top: 16px;
+}
+.result-card.show { display: block; }
+.dark-theme .result-card { background: #26263a; }
+.result-card h3 { margin-bottom: 12px; font-size: 16px; }
+.result-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 8px 0; border-bottom: 1px dashed #e0e4f5; font-size: 14px;
+}
+.dark-theme .result-row { border-bottom-color: #3a3a55; }
+.result-row:last-of-type { border-bottom: none; }
+.result-value { font-weight: 600; text-align: right; }
+.warning { margin-top: 12px; font-size: 13px; color: #856404; background: #fff8e1; padding: 10px 12px; border-radius: 8px; white-space: pre-line; }
+.dark-theme .warning { background: #4a3f1e; color: #ffe08a; }
+
+.disclaimer {
+    margin-top: 16px; font-size: 12px; color: #999; text-align: center; line-height: 1.5;
+}
+
+/* Режимы */
+body.compact-mode .content { padding: 12px; }
+body.compact-mode .inputs-grid { margin: 10px 0; }
+body.compact-mode .result-card { padding: 12px; }
+body.font-small { font-size: 14px; }
+body.font-large { font-size: 17px; }
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    body { padding: 0; align-items: stretch; }
+    .container { border-radius: 0; min-height: 100vh; }
+    .header { padding: 16px 16px 14px; }
+    .header h1 { font-size: 19px; }
+    .header p { font-size: 11px; }
+    .settings-btn { top: 12px; right: 12px; }
+    .content { padding: 14px; }
+    .inputs-grid { grid-template-columns: 1fr; gap: 10px; }
+    .result-row { flex-direction: column; gap: 2px; }
+    .result-value { text-align: left; font-size: 15px; }
+    .category-header { font-size: 14px; padding: 13px 14px; }
+    .drug-option { font-size: 13px; }
+}
+
+/* Сенсорные экраны: без hover-эффектов */
+@media (hover: none) {
+    .settings-btn:hover { background: rgba(255,255,255,.2); transform: none; }
+}
+
+/* Диагностический баннер */
+.diag-banner {
+    display: none;
+    background: #fff3cd;
+    color: #664d03;
+    border: 2px solid #ffc107;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 10px auto 0;
+    max-width: 900px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.diag-banner b { color: #664d03; }
+
+/* Кнопка ярлыка */
+.shortcut-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 2px solid #667eea;
+    background: #f4f6ff;
+    color: #4a55c7;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.shortcut-btn:active { background: #e4e8ff; }
+.dark-theme .shortcut-btn { background: #2a2a45; color: #b3baf0; border-color: #667eea; }
+</style>
+</head>
+<body>
+
+<!-- Диагностический баннер: виден, только если JavaScript не запущен -->
+<div class="diag-banner" id="diagBanner">
+    <b>⚠️ JavaScript не запущен</b><br>
+    Скорее всего, файл открыт в режиме предпросмотра («Файлы», почта или мессенджер) — там скрипты не работают.<br>
+    <b>Как открыть:</b> в «Файлах» нажмите «Поделиться» → «Открыть в Safari».
+    На компьютере — двойной щелчок по файлу (Chrome/Edge).
+</div>
+
+<div class="container">
+    <header class="header">
+        <h1>💊 Калькулятор дозировки лекарств</h1>
+        <p>База по укладкам СМП (Приказ МЗ РФ № 388н).<br>Дозы ориентировочные — сверяйте с инструкцией препарата</p>
+        <button type="button" class="settings-btn" aria-label="Настройки">⚙️</button>
+    </header>
+
+    <div class="settings-panel" id="settingsPanel">
+        <h2>⚙️ Настройки интерфейса</h2>
+        <div class="setting-item">
+            <label for="themeSelect">Тема оформления</label>
+            <select id="themeSelect">
+                <option value="light">Светлая</option>
+                <option value="dark">Тёмная</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label for="modeSelect">Режим отображения</label>
+            <select id="modeSelect">
+                <option value="normal">Обычный</option>
+                <option value="compact">Компактный</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label for="fontSelect">Размер шрифта</label>
+            <select id="fontSelect">
+                <option value="normal">Обычный</option>
+                <option value="small">Маленький</option>
+                <option value="large">Большой</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label>Цвет акцента</label>
+            <div class="color-options">
+                <button type="button" class="color-option selected" data-color="#667eea" style="background:#667eea" aria-label="Фиолетовый"></button>
+                <button type="button" class="color-option" data-color="#ff6b6b" style="background:#ff6b6b" aria-label="Красный"></button>
+                <button type="button" class="color-option" data-color="#2ecc71" style="background:#2ecc71" aria-label="Зелёный"></button>
+                <button type="button" class="color-option" data-color="#f39c12" style="background:#f39c12" aria-label="Оранжевый"></button>
+                <button type="button" class="color-option" data-color="#3498db" style="background:#3498db" aria-label="Синий"></button>
+                <button type="button" class="color-option" data-color="#9b59b6" style="background:#9b59b6" aria-label="Пурпурный"></button>
+            </div>
+        </div>
+                <button type="button" class="shortcut-btn" id="shortcutBtn">🖥 Создать ярлык (рабочий стол / экран «Домой»)</button>
+        <button type="button" class="save-settings-btn">💾 Сохранить настройки</button>
+    </div>
+
+    <div class="content">
+        <div class="search-container">
+            <input type="text" id="drugSearch" class="search-box" placeholder="Поиск препарата..." autocomplete="off" enterkeyhint="search">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <button type="button" class="categories-toggle">
+            <span>📋 Категории лекарственных препаратов</span><span class="category-arrow">▼</span>
+        </button>
+        <div class="categories-container" id="categoriesContainer"></div>
+
+        <div class="inputs-grid">
+            <div class="input-item">
+                <label for="weight">Вес (кг)</label>
+                <input type="number" id="weight" inputmode="decimal" min="0.1" step="0.1" placeholder="70">
+            </div>
+            <div class="input-item">
+                <label for="height">Рост (см)</label>
+                <input type="number" id="height" inputmode="decimal" min="1" step="1" placeholder="170">
+            </div>
+            <div class="input-item">
+                <label for="age">Возраст (лет)</label>
+                <input type="number" id="age" inputmode="decimal" min="0" step="0.5" placeholder="30">
+            </div>
+        </div>
+
+        <div class="selected-drug" id="selectedDrugInfo" style="display:none">
+            <span>Выбрано: <b id="selectedDrugName"></b></span>
+            <button type="button" class="clear-selection">✕ Очистить</button>
+        </div>
+
+        <button type="button" class="calculate-btn">Рассчитать дозировку</button>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result-card" id="resultCard">
+            <h3>Результаты:</h3>
+            <div class="result-row"><span>Препарат:</span><span class="result-value" id="drugName"></span></div>
+            <div class="result-row"><span>Категория:</span><span class="result-value" id="drugCategory"></span></div>
+            <div class="result-row"><span>Площадь тела:</span><span class="result-value" id="bsa"></span></div>
+            <div class="result-row"><span>Разовая доза:</span><span class="result-value" id="avgDose"></span></div>
+            <div class="result-row"><span>Диапазон:</span><span class="result-value" id="doseRange"></span></div>
+            <div class="result-row"><span>Частота:</span><span class="result-value" id="frequency"></span></div>
+            <div class="result-row"><span>Макс. суточно:</span><span class="result-value" id="maxDaily"></span></div>
+            <div class="warning" id="warningMessage"></div>
+        </div>
+
+        <p class="disclaimer">⚠️ Только для ознакомления. Всегда консультируйтесь с врачом!</p>
+    </div>
+</div>
+<script>
+'use strict';
+// ==================================================================
+//  ДИАГНОСТИКА И СОВМЕСТИМОСТЬ (iOS, старые браузеры)
+// ==================================================================
+window.onerror = function(msg, source, line) {
+    var b = document.getElementById('diagBanner');
+    if (b) {
+        b.style.display = 'block';
+        b.innerHTML = '<b>⚠️ Ошибка скрипта (строка ' + line + '):</b><br>' + String(msg).replace(/</g, '&lt;');
+    }
+    return false;
+};
+// Полифилы для старых iOS Safari
+if (!Element.prototype.matches) {
+    Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+}
+if (!Element.prototype.closest) {
+    Element.prototype.closest = function(s) {
+        var el = this;
+        while (el && el.nodeType === 1) {
+            if (el.matches(s)) return el;
+            el = el.parentElement;
+        }
+        return null;
+    };
+}
+if (!String.prototype.trim) {
+    String.prototype.trim = function() { return this.replace(/^\s+|\s+$/g, ''); };
+}
+
+
+// ==================================================================
+//  БАЗА ПРЕПАРАТОВ (271) И КАТЕГОРИИ (33)
+// ==================================================================
+var drugsDB = [{"id":"aspirin","name":"Аспирин (ацетилсалициловая кислота)","category":"nsaid","minDose":10,"maxDose":15,"frequency":"каждые 4-6 ч","maxDaily":4000,"description":"НПВС, антиагрегант, антипиретик"},{"id":"aspirin_cardio","name":"Аспирин Кардио","category":"antiplatelet","minDose":1,"maxDose":1.5,"frequency":"1 раз/день","maxDaily":100,"unit":"мг/кг","description":"Антиагрегант для профилактики тромбозов"},{"id":"aspirin_acute","name":"Аспирин (острый инфаркт)","category":"antiplatelet","minDose":150,"maxDose":300,"frequency":"однократно разжевать","maxDaily":300,"unit":"мг","description":"При остром коронарном синдроме"},{"id":"epinephrine","name":"Эпинефрин (Адреналин)","category":"reanimation","minDose":0.01,"maxDose":0.03,"frequency":"каждые 3-5 мин","maxDaily":10,"description":"Анафилактический шок, остановка сердца"},{"id":"norepinephrine","name":"Норэпинефрин","category":"reanimation","minDose":0.001,"maxDose":0.03,"frequency":"инфузия титрованием","maxDaily":30,"unit":"мкг/кг/мин","description":"Тяжелый шок"},{"id":"dopamine","name":"Допамин","category":"reanimation","minDose":0.005,"maxDose":0.02,"frequency":"инфузия","maxDaily":1200,"unit":"мкг/кг/мин","description":"Кардиогенный шок"},{"id":"dobutamine","name":"Добутамин","category":"reanimation","minDose":0.005,"maxDose":0.02,"frequency":"инфузия","maxDaily":1000,"unit":"мкг/кг/мин","description":"Острая сердечная недостаточность"},{"id":"atropine","name":"Атропин","category":"reanimation","minDose":0.01,"maxDose":0.02,"frequency":"каждые 3-5 мин","maxDaily":3,"description":"Брадиаритмии"},{"id":"lidocaine","name":"Лидокаин","category":"reanimation","minDose":1,"maxDose":1.5,"frequency":"каждые 5-10 мин","maxDaily":300,"description":"Желудочковые аритмии"},{"id":"amiodarone","name":"Амиодарон","category":"reanimation","minDose":5,"maxDose":5,"frequency":"2-3 раза","maxDaily":1200,"description":"Аритмии, резистентные к лидокаину"},{"id":"cordarone","name":"Кордарон","category":"reanimation","minDose":5,"maxDose":5,"frequency":"2-3 раза","maxDaily":1200,"description":"Амиодарон"},{"id":"verapamil","name":"Верапамил","category":"reanimation","minDose":0.075,"maxDose":0.15,"frequency":"через 30 мин","maxDaily":100,"description":"Суправентрикулярные тахиаритмии"},{"id":"procainamide","name":"Прокаинамид","category":"reanimation","minDose":10,"maxDose":15,"frequency":"в/в медленно","maxDaily":2000,"description":"Аритмии"},{"id":"magnesium","name":"Магния сульфат","category":"reanimation","minDose":25,"maxDose":50,"frequency":"однократно","maxDaily":2000,"description":"Эклампсия, гипомагниемия"},{"id":"calcium_chloride","name":"Кальция хлорид","category":"reanimation","minDose":10,"maxDose":20,"frequency":"однократно","maxDaily":100,"description":"Гипокальциемия, гиперкалиемия"},{"id":"sodium_bicarbonate","name":"Натрия гидрокарбонат","category":"reanimation","minDose":1,"maxDose":2,"frequency":"по показаниям","maxDaily":300,"unit":"ммоль/кг","description":"Метаболический ацидоз"},{"id":"mezaton","name":"Мезатон","category":"reanimation","minDose":0.01,"maxDose":0.03,"frequency":"в/в струйно","maxDaily":10,"description":"Фенилэфрин, гипотензия"},{"id":"phenylephrine","name":"Фенилэфрин","category":"reanimation","minDose":0.01,"maxDose":0.03,"frequency":"в/в струйно","maxDaily":10,"description":"Альфа-адреномиметик"},{"id":"vasopressin","name":"Вазопрессин","category":"reanimation","minDose":0.01,"maxDose":0.04,"frequency":"однократно","maxDaily":40,"unit":"ЕД","description":"Асистолия, рефрактерный шок"},{"id":"levosimendan","name":"Левосимендан","category":"reanimation","minDose":0.001,"maxDose":0.002,"frequency":"инфузия","maxDaily":10,"unit":"мкг/кг/мин","description":"Острая сердечная недостаточность"},{"id":"isoprenaline","name":"Изопреналин","category":"reanimation","minDose":0.001,"maxDose":0.005,"frequency":"инфузия","maxDaily":5,"unit":"мкг/кг/мин","description":"Брадиаритмии"},{"id":"noradrenaline","name":"Норадреналин","category":"reanimation","minDose":0.001,"maxDose":0.03,"frequency":"инфузия","maxDaily":30,"unit":"мкг/кг/мин","description":"Септический шок"},{"id":"clopidogrel","name":"Клопидогрел","category":"antiplatelet","minDose":1,"maxDose":1.5,"frequency":"1 раз/день","maxDaily":75,"description":"Антиагрегант"},{"id":"ticagrelor","name":"Тикагрелор","category":"antiplatelet","minDose":1.5,"maxDose":2,"frequency":"2 раза/день","maxDaily":180,"description":"Антиагрегант"},{"id":"prasugrel","name":"Прасугрел","category":"antiplatelet","minDose":0.1,"maxDose":0.15,"frequency":"1 раз/день","maxDaily":10,"description":"Антиагрегант"},{"id":"dipyridamole","name":"Дипиридамол","category":"antiplatelet","minDose":2,"maxDose":4,"frequency":"3-4 раза/день","maxDaily":400,"description":"Антиагрегант, вазодилататор"},{"id":"paracetamol","name":"Парацетамол","category":"nsaid","minDose":10,"maxDose":15,"frequency":"каждые 4-6 ч","maxDaily":4000,"description":"Анальгетик-антипиретик"},{"id":"ibuprofen","name":"Ибупрофен","category":"nsaid","minDose":5,"maxDose":10,"frequency":"каждые 6-8 ч","maxDaily":1200,"description":"НПВС"},{"id":"ketorolac","name":"Кеторолак","category":"nsaid","minDose":0.5,"maxDose":1,"frequency":"каждые 6 ч","maxDaily":90,"description":"НПВС для купирования боли"},{"id":"diclofenac","name":"Диклофенак","category":"nsaid","minDose":1,"maxDose":2,"frequency":"2-3 раза/день","maxDaily":150,"description":"НПВС"},{"id":"meloxicam","name":"Мелоксикам","category":"nsaid","minDose":0.1,"maxDose":0.2,"frequency":"1 раз/день","maxDaily":15,"description":"НПВС"},{"id":"lornoxicam","name":"Лорноксикам","category":"nsaid","minDose":0.1,"maxDose":0.2,"frequency":"2 раза/день","maxDaily":16,"description":"НПВС"},{"id":"xefocam","name":"Ксефокам","category":"nsaid","minDose":0.1,"maxDose":0.2,"frequency":"2 раза/день","maxDaily":16,"description":"НПВС"},{"id":"analgin","name":"Анальгин","category":"nsaid","minDose":5,"maxDose":10,"frequency":"2-3 раза/день","maxDaily":2000,"description":"Метамизол натрия"},{"id":"nimesulide","name":"Нимесулид","category":"nsaid","minDose":1.5,"maxDose":2.5,"frequency":"2 раза/день","maxDaily":200,"description":"НПВС"},{"id":"celecoxib","name":"Целекоксиб","category":"nsaid","minDose":2,"maxDose":4,"frequency":"1-2 раза/день","maxDaily":400,"description":"НПВС, ЦОГ-2 селективный"},{"id":"etoricoxib","name":"Эторикоксиб","category":"nsaid","minDose":1,"maxDose":2,"frequency":"1 раз/день","maxDaily":120,"description":"НПВС"},{"id":"ketoprofen","name":"Кетопрофен","category":"nsaid","minDose":1,"maxDose":2,"frequency":"2-3 раза/день","maxDaily":200,"description":"НПВС"},{"id":"indomethacin","name":"Индометацин","category":"nsaid","minDose":0.5,"maxDose":1,"frequency":"2-3 раза/день","maxDaily":150,"description":"НПВС"},{"id":"amoxicillin","name":"Амоксициллин","category":"antibiotics","minDose":20,"maxDose":40,"frequency":"каждые 8 ч","maxDaily":3000,"description":"Антибиотик пенициллинового ряда"},{"id":"amoxiclav","name":"Амоксиклав","category":"antibiotics","minDose":20,"maxDose":40,"frequency":"каждые 8 ч","maxDaily":3000,"description":"Амоксициллин+клавулановая кислота"},{"id":"ampicillin","name":"Ампициллин","category":"antibiotics","minDose":25,"maxDose":50,"frequency":"каждые 6 ч","maxDaily":8000,"description":"Антибиотик пенициллинового ряда"},{"id":"oxacillin","name":"Оксациллин","category":"antibiotics","minDose":25,"maxDose":50,"frequency":"каждые 4-6 ч","maxDaily":6000,"description":"Пенициллиназоустойчивый пенициллин"},{"id":"benzylpenicillin","name":"Бензилпенициллин","category":"antibiotics","minDose":50000,"maxDose":100000,"frequency":"каждые 4-6 ч","maxDaily":1000000,"unit":"ЕД/кг","description":"Природный пенициллин"},{"id":"cefazolin","name":"Цефазолин","category":"antibiotics","minDose":25,"maxDose":50,"frequency":"2-3 раза/день","maxDaily":6000,"description":"Цефалоспорин 1 поколения"},{"id":"cephalexin","name":"Цефалексин","category":"antibiotics","minDose":25,"maxDose":50,"frequency":"каждые 6 ч","maxDaily":4000,"description":"Цефалоспорин 1 поколения"},{"id":"cefuroxime","name":"Цефуроксим","category":"antibiotics","minDose":30,"maxDose":50,"frequency":"каждые 8 ч","maxDaily":6000,"description":"Цефалоспорин 2 поколения"},{"id":"cefaclor","name":"Цефаклор","category":"antibiotics","minDose":20,"maxDose":40,"frequency":"каждые 8 ч","maxDaily":2000,"description":"Цефалоспорин 2 поколения"},{"id":"cefotaxime","name":"Цефотаксим","category":"antibiotics","minDose":50,"maxDose":100,"frequency":"2-4 раза/день","maxDaily":12000,"description":"Цефалоспорин 3 поколения"},{"id":"ceftriaxone","name":"Цефтриаксон","category":"antibiotics","minDose":20,"maxDose":50,"frequency":"1-2 раза/день","maxDaily":4000,"description":"Цефалоспорин 3 поколения"},{"id":"ceftazidime","name":"Цефтазидим","category":"antibiotics","minDose":30,"maxDose":50,"frequency":"каждые 8 ч","maxDaily":6000,"description":"Цефалоспорин 3 поколения, антисинегнойный"},{"id":"cefoperazone","name":"Цефоперазон","category":"antibiotics","minDose":25,"maxDose":50,"frequency":"каждые 12 ч","maxDaily":4000,"description":"Цефалоспорин 3 поколения"},{"id":"cefepime","name":"Цефепим","category":"antibiotics","minDose":30,"maxDose":50,"frequency":"каждые 12 ч","maxDaily":4000,"description":"Цефалоспорин 4 поколения"},{"id":"ceftaroline","name":"Цефтаролин","category":"antibiotics","minDose":10,"maxDose":20,"frequency":"каждые 8 ч","maxDaily":600,"description":"Цефалоспорин 5 поколения"},{"id":"azithromycin","name":"Азитромицин","category":"antibiotics","minDose":10,"maxDose":10,"frequency":"1 раз/день","maxDaily":500,"description":"Макролид"},{"id":"clarithromycin","name":"Кларитромицин","category":"antibiotics","minDose":7.5,"maxDose":15,"frequency":"каждые 12 ч","maxDaily":1000,"description":"Макролид"},{"id":"erythromycin","name":"Эритромицин","category":"antibiotics","minDose":30,"maxDose":50,"frequency":"каждые 6 ч","maxDaily":4000,"description":"Макролид"},{"id":"roxithromycin","name":"Рокситромицин","category":"antibiotics","minDose":5,"maxDose":8,"frequency":"каждые 12 ч","maxDaily":300,"description":"Макролид"},{"id":"spiramycin","name":"Спирамицин","category":"antibiotics","minDose":1.5,"maxDose":3,"frequency":"2-3 раза/день","maxDaily":9,"unit":"млн МЕ/кг","description":"Макролид"},{"id":"ciprofloxacin","name":"Ципрофлоксацин","category":"antibiotics","minDose":10,"maxDose":15,"frequency":"каждые 12 ч","maxDaily":1500,"description":"Фторхинолон"},{"id":"levofloxacin","name":"Левофлоксацин","category":"antibiotics","minDose":7.5,"maxDose":10,"frequency":"1 раз/день","maxDaily":750,"description":"Фторхинолон"},{"id":"moxifloxacin","name":"Моксифлоксацин","category":"antibiotics","minDose":5,"maxDose":7,"frequency":"1 раз/день","maxDaily":400,"description":"Фторхинолон"},{"id":"ofloxacin","name":"Офлоксацин","category":"antibiotics","minDose":7,"maxDose":10,"frequency":"каждые 12 ч","maxDaily":800,"description":"Фторхинолон"},{"id":"norfloxacin","name":"Норфлоксацин","category":"antibiotics","minDose":5,"maxDose":10,"frequency":"каждые 12 ч","maxDaily":800,"description":"Фторхинолон"},{"id":"gentamicin","name":"Гентамицин","category":"antibiotics","minDose":3,"maxDose":5,"frequency":"2-3 раза/день","maxDaily":5,"description":"Аминогликозид","unit":"мг/кг/сут"},{"id":"amikacin","name":"Амикацин","category":"antibiotics","minDose":15,"maxDose":20,"frequency":"1-2 раза/день","maxDaily":1500,"description":"Аминогликозид"},{"id":"tobramycin","name":"Тобрамицин","category":"antibiotics","minDose":5,"maxDose":7,"frequency":"2-3 раза/день","maxDaily":5,"unit":"мг/кг/сут","description":"Аминогликозид"},{"id":"streptomycin","name":"Стрептомицин","category":"antibiotics","minDose":15,"maxDose":25,"frequency":"1 раз/день","maxDaily":2000,"description":"Аминогликозид, противотуберкулезный"},{"id":"neomycin","name":"Неомицин","category":"antibiotics","minDose":50,"maxDose":100,"frequency":"местно","maxDaily":1000,"description":"Аминогликозид для местного применения"},{"id":"meropenem","name":"Меропенем","category":"antibiotics","minDose":20,"maxDose":40,"frequency":"каждые 8 ч","maxDaily":6000,"description":"Карбапенем"},{"id":"imipenem","name":"Имипенем","category":"antibiotics","minDose":15,"maxDose":25,"frequency":"каждые 6 ч","maxDaily":4000,"description":"Карбапенем"},{"id":"ertapenem","name":"Эртапенем","category":"antibiotics","minDose":15,"maxDose":15,"frequency":"1 раз/день","maxDaily":1000,"description":"Карбапенем"},{"id":"doripenem","name":"Дорипенем","category":"antibiotics","minDose":10,"maxDose":20,"frequency":"каждые 8 ч","maxDaily":1500,"description":"Карбапенем"},{"id":"doxycycline","name":"Доксициклин","category":"antibiotics","minDose":2,"maxDose":4,"frequency":"1-2 раза/день","maxDaily":200,"description":"Тетрациклин"},{"id":"tetracycline","name":"Тетрациклин","category":"antibiotics","minDose":10,"maxDose":20,"frequency":"каждые 6 ч","maxDaily":2000,"description":"Тетрациклин"},{"id":"vancomycin","name":"Ванкомицин","category":"antibiotics","minDose":15,"maxDose":20,"frequency":"каждые 8-12 ч","maxDaily":2000,"description":"Гликопептид"},{"id":"teicoplanin","name":"Тейкопланин","category":"antibiotics","minDose":6,"maxDose":12,"frequency":"каждые 12-24 ч","maxDaily":400,"description":"Гликопептид"},{"id":"linezolid","name":"Линезолид","category":"antibiotics","minDose":10,"maxDose":10,"frequency":"каждые 12 ч","maxDaily":1200,"description":"Оксазолидинон"},{"id":"clindamycin","name":"Клиндамицин","category":"antibiotics","minDose":10,"maxDose":20,"frequency":"каждые 6-8 ч","maxDaily":2700,"description":"Линкозамид"},{"id":"metronidazole","name":"Метронидазол","category":"antibiotics","minDose":7.5,"maxDose":15,"frequency":"каждые 8 ч","maxDaily":1500,"description":"Противопротозойный, антибактериальный"},{"id":"chloramphenicol","name":"Левомицетин","category":"antibiotics","minDose":12.5,"maxDose":25,"frequency":"каждые 6 ч","maxDaily":3000,"description":"Хлорамфеникол"},{"id":"fosfomycin","name":"Фосфомицин","category":"antibiotics","minDose":50,"maxDose":100,"frequency":"каждые 8 ч","maxDaily":8000,"description":"Антибиотик широкого спектра"},{"id":"morphine","name":"Морфин","category":"narcotic","minDose":0.1,"maxDose":0.2,"frequency":"каждые 4-6 ч","maxDaily":40,"description":"Наркотический анальгетик"},{"id":"fentanyl","name":"Фентанил","category":"narcotic","minDose":0.001,"maxDose":0.002,"frequency":"каждые 20-30 мин","maxDaily":0.2,"description":"Сильный наркотический анальгетик"},{"id":"promedol","name":"Промедол","category":"narcotic","minDose":0.1,"maxDose":0.2,"frequency":"каждые 4-6 ч","maxDaily":50,"description":"Наркотический анальгетик"},{"id":"omnopon","name":"Омнопон","category":"narcotic","minDose":0.1,"maxDose":0.2,"frequency":"каждые 4-6 ч","maxDaily":40,"description":"Наркотический анальгетик"},{"id":"tramadol","name":"Трамадол","category":"narcotic","minDose":1,"maxDose":2,"frequency":"каждые 4-6 ч","maxDaily":400,"description":"Опиоидный анальгетик"},{"id":"nalbuphine","name":"Налбуфин","category":"narcotic","minDose":0.1,"maxDose":0.3,"frequency":"каждые 3-6 ч","maxDaily":160,"description":"Агонист-антагонист опиоидных рецепторов"},{"id":"buprenorphine","name":"Бупренорфин","category":"narcotic","minDose":0.004,"maxDose":0.006,"frequency":"каждые 6-8 ч","maxDaily":1.2,"description":"Опиоидный анальгетик"},{"id":"codeine","name":"Кодеин","category":"narcotic","minDose":0.5,"maxDose":1,"frequency":"каждые 4-6 ч","maxDaily":60,"description":"Опиоидный анальгетик"},{"id":"nitroglycerin","name":"Нитроглицерин","category":"antianginal","minDose":0.005,"maxDose":0.01,"frequency":"под язык","maxDaily":10,"description":"Стенокардия"},{"id":"nitroglycerin_spray","name":"Нитроглицерин спрей","category":"antianginal","minDose":0.0004,"maxDose":0.0008,"frequency":"каждые 5-10 мин","maxDaily":2,"unit":"мг/доза","description":"Стенокардия, ОИМ"},{"id":"nitroglycerin_infusion","name":"Нитроглицерин инфузия","category":"antianginal","minDose":0.0003,"maxDose":0.003,"frequency":"инфузия","maxDaily":200,"unit":"мкг/кг/мин","description":"ОЛЖН, нестабильная стенокардия"},{"id":"isoket","name":"Изокет","category":"antianginal","minDose":0.0003,"maxDose":0.003,"frequency":"инфузия","maxDaily":200,"unit":"мкг/кг/мин","description":"Изосорбида динитрат"},{"id":"isosorbide","name":"Изосорбида мононитрат","category":"antianginal","minDose":0.5,"maxDose":1,"frequency":"2 раза/день","maxDaily":120,"description":"Пролонгированный нитрат"},{"id":"isosorbide_dinitrate","name":"Изосорбида динитрат","category":"antianginal","minDose":0.5,"maxDose":1,"frequency":"3-4 раза/день","maxDaily":120,"description":"Нитрат"},{"id":"furosemide","name":"Фуросемид","category":"diuretics","minDose":0.5,"maxDose":1,"frequency":"в/в","maxDaily":200,"description":"Петлевой диуретик"},{"id":"mannitol","name":"Маннитол","category":"diuretics","minDose":0.5,"maxDose":1.5,"frequency":"однократно","maxDaily":140,"unit":"г/кг","description":"Осмотический диуретик"},{"id":"spironolactone","name":"Спиронолактон","category":"diuretics","minDose":1,"maxDose":3,"frequency":"1-2 раза/день","maxDaily":300,"description":"Калийсберегающий диуретик"},{"id":"hydrochlorothiazide","name":"Гидрохлоротиазид","category":"diuretics","minDose":0.5,"maxDose":1,"frequency":"1 раз/день","maxDaily":100,"description":"Тиазидный диуретик"},{"id":"indapamide","name":"Индапамид","category":"diuretics","minDose":0.02,"maxDose":0.03,"frequency":"1 раз/день","maxDaily":2.5,"description":"Тиазидоподобный диуретик"},{"id":"torasemide","name":"Торасемид","category":"diuretics","minDose":0.2,"maxDose":0.5,"frequency":"1-2 раза/день","maxDaily":40,"description":"Петлевой диуретик"},{"id":"eufillin","name":"Эуфиллин","category":"broncholitics","minDose":3,"maxDose":6,"frequency":"каждые 6-8 ч","maxDaily":1500,"description":"Бронхолитик"},{"id":"salbutamol","name":"Сальбутамол","category":"broncholitics","minDose":0.1,"maxDose":0.2,"frequency":"каждые 4-6 ч","maxDaily":20,"unit":"мг/кг (ингаляционно)","description":"Бета2-агонист"},{"id":"berodual","name":"Беродуал","category":"broncholitics","minDose":0.5,"maxDose":1,"frequency":"по необходимости","maxDaily":8,"unit":"капли/кг","description":"Комбинированный бронхолитик"},{"id":"ipratropium","name":"Ипратропия бромид","category":"broncholitics","minDose":0.02,"maxDose":0.04,"frequency":"3-4 раза/день","maxDaily":0.32,"unit":"мг/кг","description":"М-холиноблокатор"},{"id":"fenoterol","name":"Фенотерол","category":"broncholitics","minDose":0.1,"maxDose":0.2,"frequency":"по необходимости","maxDaily":1.6,"description":"Бета2-агонист"},{"id":"berotek","name":"Беротек","category":"broncholitics","minDose":0.1,"maxDose":0.2,"frequency":"по необходимости","maxDaily":1.6,"description":"Фенотерол"},{"id":"theophylline","name":"Теофиллин","category":"broncholitics","minDose":5,"maxDose":10,"frequency":"2-3 раза/день","maxDaily":800,"description":"Метилксантин"},{"id":"diazepam","name":"Диазепам","category":"anticonvulsant","minDose":0.1,"maxDose":0.3,"frequency":"каждые 3-4 ч","maxDaily":60,"description":"Судороги, психомоторное возбуждение"},{"id":"sibazon","name":"Сибазон","category":"anticonvulsant","minDose":0.1,"maxDose":0.3,"frequency":"каждые 3-4 ч","maxDaily":60,"description":"Аналог диазепама"},{"id":"phenobarbital","name":"Фенобарбитал","category":"anticonvulsant","minDose":1,"maxDose":3,"frequency":"2-3 раза/день","maxDaily":600,"description":"Барбитурат"},{"id":"phenytoin","name":"Фенитоин","category":"anticonvulsant","minDose":15,"maxDose":20,"frequency":"насыщающая доза","maxDaily":1000,"description":"Противоэпилептическое"},{"id":"valproate","name":"Вальпроат натрия","category":"anticonvulsant","minDose":15,"maxDose":30,"frequency":"2-3 раза/день","maxDaily":2500,"description":"Противоэпилептическое"},{"id":"carbamazepine","name":"Карбамазепин","category":"anticonvulsant","minDose":5,"maxDose":10,"frequency":"2 раза/день","maxDaily":1200,"description":"Противоэпилептическое"},{"id":"midazolam","name":"Мидазолам","category":"anticonvulsant","minDose":0.1,"maxDose":0.2,"frequency":"в/в или в/м","maxDaily":15,"description":"Бензодиазепин"},{"id":"clonazepam","name":"Клоназепам","category":"anticonvulsant","minDose":0.05,"maxDose":0.1,"frequency":"2-3 раза/день","maxDaily":8,"description":"Бензодиазепин"},{"id":"lamotrigine","name":"Ламотриджин","category":"anticonvulsant","minDose":1,"maxDose":2,"frequency":"1-2 раза/день","maxDaily":200,"description":"Противоэпилептическое"},{"id":"topiramate","name":"Топирамат","category":"anticonvulsant","minDose":1,"maxDose":3,"frequency":"2 раза/день","maxDaily":400,"description":"Противоэпилептическое"},{"id":"levetiracetam","name":"Леветирацетам","category":"anticonvulsant","minDose":20,"maxDose":30,"frequency":"2 раза/день","maxDaily":3000,"description":"Противоэпилептическое"},{"id":"ethosuximide","name":"Этосуксимид","category":"anticonvulsant","minDose":10,"maxDose":20,"frequency":"2-3 раза/день","maxDaily":1500,"description":"Противоэпилептическое"},{"id":"naloxone","name":"Налоксон","category":"antidotes","minDose":0.01,"maxDose":0.1,"frequency":"каждые 2-3 мин","maxDaily":10,"description":"Передозировка опиоидов"},{"id":"flumazenil","name":"Флумазенил","category":"antidotes","minDose":0.005,"maxDose":0.01,"frequency":"повторно через 60 сек","maxDaily":2,"unit":"мг/кг","description":"Передозировка бензодиазепинов"},{"id":"unithiol","name":"Унитиол","category":"antidotes","minDose":3,"maxDose":5,"frequency":"каждые 6-8 ч","maxDaily":1000,"description":"Антидот при отравлениях тяжелыми металлами"},{"id":"sodium_thiosulfate","name":"Натрия тиосульфат","category":"antidotes","minDose":30,"maxDose":50,"frequency":"однократно","maxDaily":5000,"description":"Антидот при отравлениях цианидами"},{"id":"activated_charcoal","name":"Активированный уголь","category":"antidotes","minDose":0.5,"maxDose":1,"frequency":"однократно","maxDaily":50,"unit":"г/кг","description":"Энтеросорбент"},{"id":"atropine_antidote","name":"Атропин (антидот)","category":"antidotes","minDose":0.05,"maxDose":0.1,"frequency":"каждые 5-10 мин","maxDaily":10,"description":"Отравление ФОС"},{"id":"ethanol","name":"Этанол","category":"antidotes","minDose":0.5,"maxDose":1,"frequency":"инфузия","maxDaily":10,"unit":"г/кг","description":"Отравление метанолом, этиленгликолем"},{"id":"methylprednisolone","name":"Метилпреднизолон","category":"antidotes","minDose":10,"maxDose":30,"frequency":"в/в","maxDaily":1000,"description":"Анафилаксия, токсические реакции"},{"id":"acetylcysteine","name":"Ацетилцистеин","category":"antidotes","minDose":150,"maxDose":300,"frequency":"нагрузочная доза","maxDaily":300,"unit":"мг/кг","description":"Передозировка парацетамола"},{"id":"protamine","name":"Протамин","category":"antidotes","minDose":1,"maxDose":1.5,"frequency":"медленно в/в","maxDaily":50,"description":"Антидот гепарина (1 мг на 100 ЕД гепарина)"},{"id":"deferoxamine","name":"Дефероксамин","category":"antidotes","minDose":10,"maxDose":15,"frequency":"инфузия","maxDaily":6000,"description":"Отравление железом"},{"id":"dimercaprol","name":"Димеркапрол","category":"antidotes","minDose":3,"maxDose":5,"frequency":"каждые 4 ч","maxDaily":20,"unit":"мг/кг","description":"Отравление мышьяком, ртутью"},{"id":"edta","name":"ЭДТА (кальция динатриевая соль)","category":"antidotes","minDose":50,"maxDose":75,"frequency":"инфузия","maxDaily":3000,"description":"Отравление свинцом"},{"id":"methylene_blue","name":"Метиленовый синий","category":"antidotes","minDose":1,"maxDose":2,"frequency":"медленно в/в","maxDaily":7,"unit":"мг/кг","description":"Метгемоглобинемия"},{"id":"prednisolone","name":"Преднизолон","category":"hormonal","minDose":1,"maxDose":2,"frequency":"каждые 4-6 ч","maxDaily":300,"description":"Глюкокортикоид"},{"id":"dexamethasone","name":"Дексаметазон","category":"hormonal","minDose":0.1,"maxDose":0.2,"frequency":"каждые 6-8 ч","maxDaily":40,"description":"Глюкокортикоид"},{"id":"hydrocortisone","name":"Гидрокортизон","category":"hormonal","minDose":2,"maxDose":5,"frequency":"каждые 4-6 ч","maxDaily":1500,"description":"Глюкокортикоид"},{"id":"methylprednisolone_high","name":"Метилпреднизолон","category":"hormonal","minDose":10,"maxDose":30,"frequency":"1 раз/день","maxDaily":1000,"description":"Глюкокортикоид"},{"id":"insulin","name":"Инсулин короткий","category":"hormonal","minDose":0.1,"maxDose":0.2,"frequency":"по показаниям","maxDaily":100,"unit":"ЕД/кг","description":"Гипергликемия"},{"id":"glucagon","name":"Глюкагон","category":"hormonal","minDose":0.03,"maxDose":0.05,"frequency":"однократно","maxDaily":1,"unit":"мг/кг","description":"Гипогликемия"},{"id":"thyroxine","name":"Тироксин","category":"hormonal","minDose":0.001,"maxDose":0.002,"frequency":"1 раз/день","maxDaily":0.2,"description":"Гипотиреоз"},{"id":"triiodothyronine","name":"Трийодтиронин","category":"hormonal","minDose":0.0002,"maxDose":0.0005,"frequency":"1 раз/день","maxDaily":0.05,"description":"Гипотиреоз"},{"id":"heparin","name":"Гепарин","category":"anticoagulants","minDose":50,"maxDose":100,"frequency":"каждые 4-6 ч","maxDaily":40000,"unit":"ЕД/кг","description":"Антикоагулянт прямого действия"},{"id":"enoxaparin","name":"Эноксапарин","category":"anticoagulants","minDose":1,"maxDose":1.5,"frequency":"каждые 12 ч","maxDaily":180,"unit":"мг/кг","description":"Низкомолекулярный гепарин"},{"id":"warfarin","name":"Варфарин","category":"anticoagulants","minDose":0.1,"maxDose":0.2,"frequency":"1 раз/день","maxDaily":10,"description":"Антикоагулянт непрямого действия"},{"id":"nadroparin","name":"Надропарин","category":"anticoagulants","minDose":0.01,"maxDose":0.015,"frequency":"1-2 раза/день","maxDaily":1.5,"unit":"мл/кг","description":"Низкомолекулярный гепарин"},{"id":"dalteparin","name":"Далтепарин","category":"anticoagulants","minDose":100,"maxDose":200,"frequency":"1 раз/день","maxDaily":18000,"unit":"МЕ/кг","description":"Низкомолекулярный гепарин"},{"id":"rivaroxaban","name":"Ривароксабан","category":"anticoagulants","minDose":0.2,"maxDose":0.3,"frequency":"1 раз/день","maxDaily":20,"description":"Прямой ингибитор фактора Xa"},{"id":"apixaban","name":"Апиксабан","category":"anticoagulants","minDose":0.04,"maxDose":0.06,"frequency":"2 раза/день","maxDaily":10,"description":"Прямой ингибитор фактора Xa"},{"id":"streptokinase","name":"Стрептокиназа","category":"thrombolytics","minDose":1500000,"maxDose":1500000,"frequency":"однократно","maxDaily":1500000,"unit":"ЕД","description":"Тромболизис при ИМ"},{"id":"activase","name":"Актилизе","category":"thrombolytics","minDose":0.9,"maxDose":0.9,"frequency":"однократно","maxDaily":90,"unit":"мг/кг","description":"Тканевой активатор плазминогена"},{"id":"urokinase","name":"Урокиназа","category":"thrombolytics","minDose":4400,"maxDose":4400,"frequency":"инфузия","maxDaily":4400,"unit":"ЕД/кг/ч","description":"Тромболитик"},{"id":"tenecteplase","name":"Тенектеплаза","category":"thrombolytics","minDose":0.5,"maxDose":0.5,"frequency":"однократно","maxDaily":50,"unit":"мг/кг","description":"Тканевой активатор плазминогена"},{"id":"sodium_chloride","name":"Натрия хлорид 0.9%","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Изотонический раствор"},{"id":"glucose","name":"Глюкоза 5%","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Раствор глюкозы"},{"id":"glucose_40","name":"Глюкоза 40%","category":"infusion","minDose":0.5,"maxDose":1,"frequency":"однократно","maxDaily":200,"unit":"г/кг","description":"Гипогликемия"},{"id":"rheopolyglucin","name":"Реополиглюкин","category":"infusion","minDose":5,"maxDose":10,"frequency":"однократно","maxDaily":800,"unit":"мл/кг","description":"Дезинтоксикация"},{"id":"refortan","name":"Рефортан","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Гидроксиэтилкрахмал"},{"id":"voluven","name":"Волювен","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Гидроксиэтилкрахмал"},{"id":"ringer","name":"Раствор Рингера","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Сбалансированный солевой раствор"},{"id":"ringer_lactate","name":"Рингер-лактат","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Раствор Рингера с лактатом"},{"id":"sterofundin","name":"Стерофундин","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Сбалансированный раствор"},{"id":"ionosteril","name":"Йоностерил","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":1000,"unit":"мл/кг","description":"Сбалансированный раствор"},{"id":"sorbilact","name":"Сорбилакт","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":800,"unit":"мл/кг","description":"Дезинтоксикационный раствор"},{"id":"reamberin","name":"Реамберин","category":"infusion","minDose":5,"maxDose":10,"frequency":"инфузия","maxDaily":800,"unit":"мл/кг","description":"Метаболическое средство"},{"id":"succinylcholine","name":"Сукцинилхолин","category":"muscle_relaxants","minDose":1,"maxDose":1.5,"frequency":"однократно","maxDaily":200,"description":"Деполяризующий миорелаксант"},{"id":"rocuronium","name":"Рокуроний","category":"muscle_relaxants","minDose":0.6,"maxDose":1.2,"frequency":"по показаниям","maxDaily":300,"description":"Недеполяризующий миорелаксант"},{"id":"atracurium","name":"Атракуриум","category":"muscle_relaxants","minDose":0.3,"maxDose":0.6,"frequency":"по показаниям","maxDaily":100,"description":"Недеполяризующий миорелаксант"},{"id":"vecuronium","name":"Векуроний","category":"muscle_relaxants","minDose":0.08,"maxDose":0.1,"frequency":"по показаниям","maxDaily":20,"description":"Недеполяризующий миорелаксант"},{"id":"pipecuronium","name":"Пипекуроний","category":"muscle_relaxants","minDose":0.05,"maxDose":0.08,"frequency":"по показаниям","maxDaily":15,"description":"Недеполяризующий миорелаксант"},{"id":"mivacurium","name":"Мивакуриум","category":"muscle_relaxants","minDose":0.15,"maxDose":0.2,"frequency":"по показаниям","maxDaily":15,"description":"Недеполяризующий миорелаксант"},{"id":"ondansetron","name":"Ондансетрон","category":"antiemetics","minDose":0.1,"maxDose":0.15,"frequency":"каждые 4-6 ч","maxDaily":32,"description":"Противорвотное"},{"id":"metoclopramide","name":"Метоклопрамид","category":"antiemetics","minDose":0.1,"maxDose":0.2,"frequency":"3-4 раза/день","maxDaily":30,"description":"Прокинетик, противорвотное"},{"id":"cerucal","name":"Церукал","category":"antiemetics","minDose":0.1,"maxDose":0.2,"frequency":"3-4 раза/день","maxDaily":30,"description":"Метоклопрамид"},{"id":"domperidone","name":"Домперидон","category":"antiemetics","minDose":0.2,"maxDose":0.4,"frequency":"3-4 раза/день","maxDaily":30,"description":"Прокинетик"},{"id":"granisetron","name":"Гранисетрон","category":"antiemetics","minDose":0.01,"maxDose":0.02,"frequency":"каждые 12 ч","maxDaily":3,"description":"Противорвотное"},{"id":"diphenhydramine","name":"Димедрол","category":"antihistamines","minDose":0.5,"maxDose":1,"frequency":"каждые 4-6 ч","maxDaily":50,"description":"Антигистаминное"},{"id":"chloropyramine","name":"Супрастин","category":"antihistamines","minDose":0.5,"maxDose":1,"frequency":"каждые 4-6 ч","maxDaily":100,"description":"Антигистаминное"},{"id":"clemastine","name":"Тавегил","category":"antihistamines","minDose":0.02,"maxDose":0.03,"frequency":"каждые 8-12 ч","maxDaily":6,"description":"Антигистаминное"},{"id":"loratadine","name":"Лоратадин","category":"antihistamines","minDose":0.1,"maxDose":0.1,"frequency":"1 раз/день","maxDaily":10,"description":"Антигистаминное 2 поколения"},{"id":"cetirizine","name":"Цетиризин","category":"antihistamines","minDose":0.1,"maxDose":0.1,"frequency":"1 раз/день","maxDaily":10,"description":"Антигистаминное 2 поколения"},{"id":"fexofenadine","name":"Фексофенадин","category":"antihistamines","minDose":1.5,"maxDose":2,"frequency":"1 раз/день","maxDaily":180,"description":"Антигистаминное 2 поколения"},{"id":"desloratadine","name":"Дезлоратадин","category":"antihistamines","minDose":0.05,"maxDose":0.05,"frequency":"1 раз/день","maxDaily":5,"description":"Антигистаминное 2 поколения"},{"id":"drotaverine","name":"Дротаверин","category":"spasmolitics","minDose":0.5,"maxDose":1,"frequency":"каждые 4-6 ч","maxDaily":240,"description":"Спазмолитик"},{"id":"papaverine","name":"Папаверин","category":"spasmolitics","minDose":0.5,"maxDose":1,"frequency":"каждые 4-6 ч","maxDaily":200,"description":"Спазмолитик"},{"id":"platyphylline","name":"Платифиллин","category":"spasmolitics","minDose":0.05,"maxDose":0.1,"frequency":"каждые 4-6 ч","maxDaily":10,"description":"М-холиноблокатор"},{"id":"hyoscine","name":"Гиосцина бутилбромид","category":"spasmolitics","minDose":0.3,"maxDose":0.5,"frequency":"3-4 раза/день","maxDaily":100,"description":"Спазмолитик"},{"id":"mebeverine","name":"Мебеверин","category":"spasmolitics","minDose":2,"maxDose":4,"frequency":"2 раза/день","maxDaily":400,"description":"Спазмолитик"},{"id":"haloperidol","name":"Галоперидол","category":"psychotropic","minDose":0.05,"maxDose":0.1,"frequency":"2-3 раза/день","maxDaily":20,"description":"Антипсихотическое"},{"id":"droperidol","name":"Дроперидол","category":"psychotropic","minDose":0.05,"maxDose":0.1,"frequency":"однократно","maxDaily":25,"description":"Нейролептик"},{"id":"aminazine","name":"Аминазин","category":"psychotropic","minDose":0.5,"maxDose":1,"frequency":"2-3 раза/день","maxDaily":300,"description":"Нейролептик"},{"id":"phenazepam","name":"Феназепам","category":"psychotropic","minDose":0.01,"maxDose":0.03,"frequency":"2-3 раза/день","maxDaily":5,"description":"Транквилизатор"},{"id":"diazepam_psycho","name":"Диазепам (психотропное)","category":"psychotropic","minDose":0.1,"maxDose":0.2,"frequency":"2-3 раза/день","maxDaily":30,"description":"Транквилизатор"},{"id":"alprazolam","name":"Алпразолам","category":"psychotropic","minDose":0.01,"maxDose":0.02,"frequency":"2-3 раза/день","maxDaily":4,"description":"Транквилизатор"},{"id":"clozapine","name":"Клозапин","category":"psychotropic","minDose":0.5,"maxDose":1,"frequency":"1-2 раза/день","maxDaily":200,"description":"Антипсихотическое"},{"id":"olanzapine","name":"Оланзапин","category":"psychotropic","minDose":0.1,"maxDose":0.2,"frequency":"1 раз/день","maxDaily":20,"description":"Атипичный антипсихотик"},{"id":"risperidone","name":"Рисперидон","category":"psychotropic","minDose":0.01,"maxDose":0.02,"frequency":"1-2 раза/день","maxDaily":6,"description":"Атипичный антипсихотик"},{"id":"quetiapine","name":"Кветиапин","category":"psychotropic","minDose":0.5,"maxDose":1,"frequency":"1-2 раза/день","maxDaily":400,"description":"Атипичный антипсихотик"},{"id":"lidocaine_local","name":"Лидокаин (местно)","category":"local_anesthetics","minDose":3,"maxDose":4.5,"frequency":"местно","maxDaily":300,"unit":"мг/кг","description":"Местная анестезия"},{"id":"novocaine","name":"Новокаин","category":"local_anesthetics","minDose":5,"maxDose":10,"frequency":"местно","maxDaily":500,"description":"Местная анестезия"},{"id":"bupivacaine","name":"Бупивакаин","category":"local_anesthetics","minDose":2,"maxDose":3,"frequency":"местно","maxDaily":175,"description":"Местная анестезия"},{"id":"ropivacaine","name":"Ропивакаин","category":"local_anesthetics","minDose":2,"maxDose":3,"frequency":"местно","maxDaily":200,"description":"Местная анестезия"},{"id":"articaine","name":"Артикаин","category":"local_anesthetics","minDose":5,"maxDose":7,"frequency":"местно","maxDaily":400,"description":"Местная анестезия"},{"id":"mepivacaine","name":"Мепивакаин","category":"local_anesthetics","minDose":4,"maxDose":6,"frequency":"местно","maxDaily":300,"description":"Местная анестезия"},{"id":"propofol","name":"Пропофол","category":"anesthesia","minDose":1.5,"maxDose":2.5,"frequency":"в/в","maxDaily":1000,"description":"Средство для наркоза"},{"id":"thiopental","name":"Тиопентал","category":"anesthesia","minDose":3,"maxDose":5,"frequency":"в/в","maxDaily":1000,"description":"Барбитурат для наркоза"},{"id":"ketamine","name":"Кетамин","category":"anesthesia","minDose":1,"maxDose":2,"frequency":"в/в","maxDaily":500,"description":"Средство для наркоза"},{"id":"sodium_oxybate","name":"Натрия оксибутират","category":"anesthesia","minDose":50,"maxDose":100,"frequency":"в/в","maxDaily":3000,"description":"Средство для наркоза"},{"id":"sevoflurane","name":"Севофлуран","category":"anesthesia","minDose":0.5,"maxDose":3,"frequency":"ингаляционно","maxDaily":10,"unit":"МАК","description":"Ингаляционный анестетик"},{"id":"isoflurane","name":"Изофлуран","category":"anesthesia","minDose":0.5,"maxDose":2,"frequency":"ингаляционно","maxDaily":8,"unit":"МАК","description":"Ингаляционный анестетик"},{"id":"levodopa","name":"Леводопа","category":"parkinson","minDose":5,"maxDose":10,"frequency":"3-4 раза/день","maxDaily":800,"description":"Противопаркинсоническое"},{"id":"carbidopa","name":"Карбидопа","category":"parkinson","minDose":1,"maxDose":2,"frequency":"3-4 раза/день","maxDaily":150,"description":"Ингибитор декарбоксилазы"},{"id":"amantadine","name":"Амантадин","category":"parkinson","minDose":2,"maxDose":4,"frequency":"2-3 раза/день","maxDaily":400,"description":"Противопаркинсоническое"},{"id":"trihexyphenidyl","name":"Тригексифенидил","category":"parkinson","minDose":0.05,"maxDose":0.1,"frequency":"3 раза/день","maxDaily":10,"description":"Центральный холиноблокатор"},{"id":"donepezil","name":"Донепезил","category":"dementia","minDose":0.07,"maxDose":0.14,"frequency":"1 раз/день","maxDaily":10,"description":"Ингибитор холинэстеразы"},{"id":"galantamine","name":"Галантамин","category":"dementia","minDose":0.1,"maxDose":0.2,"frequency":"2 раза/день","maxDaily":24,"description":"Ингибитор холинэстеразы"},{"id":"rivastigmine","name":"Ривастигмин","category":"dementia","minDose":0.02,"maxDose":0.04,"frequency":"2 раза/день","maxDaily":6,"description":"Ингибитор холинэстеразы"},{"id":"memantine","name":"Мемантин","category":"dementia","minDose":0.1,"maxDose":0.2,"frequency":"1-2 раза/день","maxDaily":20,"description":"Антагонист NMDA-рецепторов"},{"id":"epinephrine_auto","name":"Эпинефрин автоинжектор","category":"allergy","minDose":0.01,"maxDose":0.01,"frequency":"однократно","maxDaily":0.3,"description":"Анафилаксия"},{"id":"prednisolone_allergy","name":"Преднизолон (аллергия)","category":"allergy","minDose":1,"maxDose":2,"frequency":"в/в","maxDaily":200,"description":"Острая аллергическая реакция"},{"id":"hydrocortisone_allergy","name":"Гидрокортизон (аллергия)","category":"allergy","minDose":2,"maxDose":4,"frequency":"в/в","maxDaily":400,"description":"Острая аллергическая реакция"},{"id":"atropine_cholin","name":"Атропин","category":"cholinolytics","minDose":0.01,"maxDose":0.02,"frequency":"каждые 3-5 мин","maxDaily":3,"description":"М-холиноблокатор"},{"id":"platyphylline_cholin","name":"Платифиллин","category":"cholinolytics","minDose":0.05,"maxDose":0.1,"frequency":"2-3 раза/день","maxDaily":10,"description":"М-холиноблокатор"},{"id":"metacin","name":"Метацин","category":"cholinolytics","minDose":0.01,"maxDose":0.02,"frequency":"2-3 раза/день","maxDaily":5,"description":"М-холиноблокатор"},{"id":"buscopan","name":"Бускопан","category":"cholinolytics","minDose":0.3,"maxDose":0.5,"frequency":"3-4 раза/день","maxDaily":100,"description":"Гиосцина бутилбромид"},{"id":"procainamide_aa","name":"Прокаинамид","category":"antiarrhythmic","minDose":10,"maxDose":15,"frequency":"в/в медленно","maxDaily":2000,"description":"Антиаритмическое IA класса"},{"id":"quinidine","name":"Хинидин","category":"antiarrhythmic","minDose":5,"maxDose":10,"frequency":"каждые 4-6 ч","maxDaily":1000,"description":"Антиаритмическое IA класса"},{"id":"lidocaine_aa","name":"Лидокаин","category":"antiarrhythmic","minDose":1,"maxDose":1.5,"frequency":"в/в болюсно","maxDaily":300,"description":"Антиаритмическое IB класса"},{"id":"mexiletine","name":"Мексилетин","category":"antiarrhythmic","minDose":2,"maxDose":4,"frequency":"каждые 8 ч","maxDaily":400,"description":"Антиаритмическое IB класса"},{"id":"flecainide","name":"Флекаинид","category":"antiarrhythmic","minDose":1.5,"maxDose":2,"frequency":"2 раза/день","maxDaily":300,"description":"Антиаритмическое IC класса"},{"id":"propafenone","name":"Пропафенон","category":"antiarrhythmic","minDose":2,"maxDose":3,"frequency":"3 раза/день","maxDaily":900,"description":"Антиаритмическое IC класса"},{"id":"esmolol","name":"Эсмолол","category":"antiarrhythmic","minDose":0.05,"maxDose":0.2,"frequency":"инфузия","maxDaily":1000,"unit":"мг/кг/мин","description":"Бета-блокатор ультракороткого действия"},{"id":"sotalol","name":"Соталол","category":"antiarrhythmic","minDose":1,"maxDose":1.5,"frequency":"2 раза/день","maxDaily":320,"description":"Бета-блокатор с III классом"},{"id":"amiodarone_aa","name":"Амиодарон","category":"antiarrhythmic","minDose":5,"maxDose":5,"frequency":"в/в","maxDaily":1200,"description":"Антиаритмическое III класса"},{"id":"adenosine","name":"Аденозин","category":"antiarrhythmic","minDose":0.1,"maxDose":0.2,"frequency":"быстро в/в","maxDaily":20,"description":"Антиаритмическое, АВ-узловая тахикардия"},{"id":"captopril","name":"Каптоприл","category":"antihypertensive","minDose":0.1,"maxDose":0.2,"frequency":"3 раза/день","maxDaily":150,"description":"АПФ ингибитор"},{"id":"enalapril","name":"Эналаприл","category":"antihypertensive","minDose":0.05,"maxDose":0.1,"frequency":"1-2 раза/день","maxDaily":40,"description":"АПФ ингибитор"},{"id":"lisinopril","name":"Лизиноприл","category":"antihypertensive","minDose":0.1,"maxDose":0.2,"frequency":"1 раз/день","maxDaily":40,"description":"АПФ ингибитор"},{"id":"losartan","name":"Лозартан","category":"antihypertensive","minDose":0.5,"maxDose":1,"frequency":"1-2 раза/день","maxDaily":100,"description":"БРА (сартаны)"},{"id":"valsartan","name":"Валсартан","category":"antihypertensive","minDose":1,"maxDose":2,"frequency":"1-2 раза/день","maxDaily":320,"description":"БРА (сартаны)"},{"id":"metoprolol","name":"Метопролол","category":"antihypertensive","minDose":1,"maxDose":2,"frequency":"1-2 раза/день","maxDaily":200,"description":"Бета-блокатор"},{"id":"bisoprolol","name":"Бисопролол","category":"antihypertensive","minDose":0.05,"maxDose":0.1,"frequency":"1 раз/день","maxDaily":20,"description":"Бета-блокатор"},{"id":"carvedilol","name":"Карведилол","category":"antihypertensive","minDose":0.1,"maxDose":0.2,"frequency":"2 раза/день","maxDaily":50,"description":"Альфа-бета-блокатор"},{"id":"nifedipine","name":"Нифедипин","category":"antihypertensive","minDose":0.2,"maxDose":0.5,"frequency":"3-4 раза/день","maxDaily":60,"description":"Антагонист кальция"},{"id":"amlodipine","name":"Амлодипин","category":"antihypertensive","minDose":0.05,"maxDose":0.1,"frequency":"1 раз/день","maxDaily":10,"description":"Антагонист кальция"},{"id":"clonidine","name":"Клофелин","category":"antihypertensive","minDose":0.001,"maxDose":0.002,"frequency":"2-4 раза/день","maxDaily":0.6,"description":"Агонист альфа2-адренорецепторов"},{"id":"urapidil","name":"Урапидил","category":"antihypertensive","minDose":0.5,"maxDose":1,"frequency":"в/в","maxDaily":100,"description":"Альфа-блокатор"},{"id":"etamsylate","name":"Этамзилат","category":"hemostatics","minDose":10,"maxDose":15,"frequency":"3-4 раза/день","maxDaily":2000,"description":"Гемостатик"},{"id":"aminocaproic_acid","name":"Аминокапроновая кислота","category":"hemostatics","minDose":100,"maxDose":200,"frequency":"инфузия","maxDaily":2000,"unit":"мг/кг","description":"Антифибринолитическое"},{"id":"tranexamic_acid","name":"Транексамовая кислота","category":"hemostatics","minDose":15,"maxDose":25,"frequency":"2-3 раза/день","maxDaily":3000,"description":"Антифибринолитическое"},{"id":"fibrinogen","name":"Фибриноген","category":"hemostatics","minDose":0.05,"maxDose":0.1,"frequency":"однократно","maxDaily":4,"unit":"г/кг","description":"Фактор свертывания крови"},{"id":"vitamin_k","name":"Витамин К","category":"hemostatics","minDose":0.1,"maxDose":0.2,"frequency":"1-2 раза/день","maxDaily":10,"description":"Менадион"},{"id":"insulin_rapid","name":"Инсулин ультракороткий","category":"diabetes","minDose":0.05,"maxDose":0.2,"frequency":"п/к перед едой","maxDaily":100,"unit":"ЕД/кг","description":"Аспарт, лизпро, глулизин"},{"id":"insulin_short","name":"Инсулин короткий","category":"diabetes","minDose":0.1,"maxDose":0.2,"frequency":"п/к за 30 мин до еды","maxDaily":100,"unit":"ЕД/кг","description":"Актрапид, Хумулин R"},{"id":"insulin_long","name":"Инсулин длительный","category":"diabetes","minDose":0.2,"maxDose":0.4,"frequency":"1-2 раза/день","maxDaily":80,"unit":"ЕД/кг","description":"Гларгин, детемир, деглудек"},{"id":"metformin","name":"Метформин","category":"diabetes","minDose":10,"maxDose":20,"frequency":"2-3 раза/день","maxDaily":3000,"description":"Бигуанид"},{"id":"gliclazide","name":"Гликлазид","category":"diabetes","minDose":0.5,"maxDose":1,"frequency":"1-2 раза/день","maxDaily":120,"description":"Производное сульфонилмочевины"},{"id":"immunoglobulin_human","name":"Иммуноглобулин человека нормальный","category":"immunoglobulins","minDose":0.4,"maxDose":0.8,"frequency":"инфузия","maxDaily":100,"unit":"г/кг","description":"Иммунокоррекция"},{"id":"antirabies","name":"Иммуноглобулин антирабический","category":"immunoglobulins","minDose":20,"maxDose":20,"frequency":"однократно","maxDaily":20,"unit":"МЕ/кг","description":"Профилактика бешенства"},{"id":"antitetanus","name":"Иммуноглобулин противостолбнячный","category":"immunoglobulins","minDose":250,"maxDose":500,"frequency":"однократно","maxDaily":500,"unit":"МЕ","description":"Профилактика столбняка"},{"id":"antistaphylococcal","name":"Иммуноглобулин антистафилококковый","category":"immunoglobulins","minDose":5,"maxDose":10,"frequency":"ежедневно","maxDaily":100,"unit":"МЕ/кг","description":"Стафилококковая инфекция"},{"id":"furosemide_pulmonary","name":"Фуросемид (отек легких)","category":"pulmonary_edema","minDose":0.5,"maxDose":1,"frequency":"в/в","maxDaily":200,"description":"Петлевой диуретик"},{"id":"morphine_pulmonary","name":"Морфин (отек легких)","category":"pulmonary_edema","minDose":0.05,"maxDose":0.1,"frequency":"в/в","maxDaily":10,"description":"Уменьшение одышки"},{"id":"nitroglycerin_pulmonary","name":"Нитроглицерин (отек легких)","category":"pulmonary_edema","minDose":0.0003,"maxDose":0.003,"frequency":"инфузия","maxDaily":200,"unit":"мкг/кг/мин","description":"Вазодилататор"},{"id":"paracetamol_fever","name":"Парацетамол (лихорадка)","category":"fever","minDose":10,"maxDose":15,"frequency":"каждые 4-6 ч","maxDaily":4000,"description":"Антипиретик"},{"id":"ibuprofen_fever","name":"Ибупрофен (лихорадка)","category":"fever","minDose":5,"maxDose":10,"frequency":"каждые 6-8 ч","maxDaily":1200,"description":"НПВС, антипиретик"},{"id":"metamizole_fever","name":"Метамизол (лихорадка)","category":"fever","minDose":5,"maxDose":10,"frequency":"2-3 раза/день","maxDaily":2000,"description":"Анальгин"},{"id":"interferon","name":"Интерферон альфа","category":"immunomodulators","minDose":100000,"maxDose":200000,"frequency":"ежедневно","maxDaily":1000000,"unit":"МЕ/кг","description":"Противовирусное"},{"id":"cycloferon","name":"Циклоферон","category":"immunomodulators","minDose":4,"maxDose":6,"frequency":"1 раз/день","maxDaily":600,"description":"Индуктор интерферона"},{"id":"polyoxidonium","name":"Полиоксидоний","category":"immunomodulators","minDose":0.1,"maxDose":0.15,"frequency":"1 раз/день","maxDaily":15,"description":"Иммуномодулятор"}];
+var categories = [{"id":"reanimation","name":"🚑 Реанимационные","icon":"🚑","count":0},{"id":"nsaid","name":"НПВС (обезболивающие)","icon":"💉","count":0},{"id":"antiplatelet","name":"Антиагреганты","icon":"🩸","count":0},{"id":"antibiotics","name":"Антибиотики","icon":"💊","count":0},{"id":"narcotic","name":"Наркотические","icon":"⚕️","count":0},{"id":"antianginal","name":"Антиангинальные","icon":"❤️","count":0},{"id":"anticonvulsant","name":"Противосудорожные","icon":"🧠","count":0},{"id":"antidotes","name":"Антидоты","icon":"🧪","count":0},{"id":"broncholitics","name":"Бронхолитики","icon":"🫁","count":0},{"id":"diuretics","name":"Диуретики","icon":"💧","count":0},{"id":"hormonal","name":"Гормональные","icon":"⚖️","count":0},{"id":"anticoagulants","name":"Антикоагулянты","icon":"🩸","count":0},{"id":"thrombolytics","name":"Тромболитики","icon":"🔬","count":0},{"id":"infusion","name":"Инфузионные","icon":"💧","count":0},{"id":"muscle_relaxants","name":"Миорелаксанты","icon":"💪","count":0},{"id":"antiemetics","name":"Противорвотные","icon":"🤢","count":0},{"id":"antihistamines","name":"Антигистаминные","icon":"🤧","count":0},{"id":"spasmolitics","name":"Спазмолитики","icon":"🔄","count":0},{"id":"psychotropic","name":"Психотропные","icon":"🧘","count":0},{"id":"local_anesthetics","name":"Местные анестетики","icon":"💉","count":0},{"id":"anesthesia","name":"Средства для наркоза","icon":"😴","count":0},{"id":"parkinson","name":"Противопаркинсонические","icon":"🧠","count":0},{"id":"dementia","name":"Средства от деменции","icon":"🧠","count":0},{"id":"allergy","name":"Противоаллергические","icon":"🤧","count":0},{"id":"cholinolytics","name":"Холинолитики","icon":"🔄","count":0},{"id":"antiarrhythmic","name":"Антиаритмические","icon":"❤️","count":0},{"id":"antihypertensive","name":"Гипотензивные","icon":"❤️","count":0},{"id":"hemostatics","name":"Гемостатики","icon":"🩸","count":0},{"id":"diabetes","name":"Средства от диабета","icon":"💉","count":0},{"id":"immunoglobulins","name":"Иммуноглобулины","icon":"🛡️","count":0},{"id":"pulmonary_edema","name":"Отек легких","icon":"🫁","count":0},{"id":"fever","name":"Жаропонижающие","icon":"🌡️","count":0},{"id":"immunomodulators","name":"Иммуномодуляторы","icon":"🛡️","count":0}];
+
+// ==================================================================
+//  СОСТОЯНИЕ
+// ==================================================================
+var currentDrugId = null;
+var openCategory = null;
+var currentAccentColor = '#667eea';
+var searchHideTimer = null;
+
+function $id(id) { return document.getElementById(id); }
+
+function getCategoryName(id) {
+    for (var i = 0; i < categories.length; i++) {
+        if (categories[i].id === id) return categories[i].name;
+    }
+    return id;
+}
+
+// ==================================================================
+//  НАСТРОЙКИ
+// ==================================================================
+function changeTheme(t) { document.body.classList.toggle('dark-theme', t === 'dark'); }
+function changeMode(m)  { document.body.classList.toggle('compact-mode', m === 'compact'); }
+function changeFontSize(s) {
+    document.body.classList.remove('font-small', 'font-large');
+    if (s === 'small') document.body.classList.add('font-small');
+    if (s === 'large') document.body.classList.add('font-large');
+}
+function applyAccentColor(color) {
+    var st = $id('accentColorStyle');
+    if (!st) {
+        st = document.createElement('style');
+        st.id = 'accentColorStyle';
+        document.head.appendChild(st);
+    }
+    st.textContent =
+        '.categories-toggle,.calculate-btn,.category-header.active,.settings-btn{background:linear-gradient(135deg,' + color + ' 0%,' + color + 'cc 100%)!important}' +
+        '.search-box:focus,.input-item input:focus{border-color:' + color + '!important;box-shadow:0 0 0 3px ' + color + '33!important}' +
+        '.result-value,.drug-dose,.search-result-dose{color:' + color + '!important}';
+}
+function previewAccentColor(c) {
+    currentAccentColor = c;
+    applyAccentColor(c);
+    var opts = document.querySelectorAll('.color-option');
+    for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.toggle('selected', opts[i].getAttribute('data-color') === c);
+    }
+}
+function loadSettings() {
+    try {
+        var t = localStorage.getItem('dcal_theme');
+        var m = localStorage.getItem('dcal_mode');
+        var f = localStorage.getItem('dcal_font');
+        var c = localStorage.getItem('dcal_color');
+        if (t) { $id('themeSelect').value = t; changeTheme(t); }
+        if (m) { $id('modeSelect').value = m; changeMode(m); }
+        if (f) { $id('fontSelect').value = f; changeFontSize(f); }
+        if (c) previewAccentColor(c);
+    } catch (e) { /* приватный режим - настройки просто не применяются */ }
+}
+function saveSettings() {
+    try {
+        localStorage.setItem('dcal_theme', $id('themeSelect').value);
+        localStorage.setItem('dcal_mode', $id('modeSelect').value);
+        localStorage.setItem('dcal_font', $id('fontSelect').value);
+        localStorage.setItem('dcal_color', currentAccentColor);
+    } catch (e) { /* приватный режим */ }
+    changeTheme($id('themeSelect').value);
+    changeMode($id('modeSelect').value);
+    changeFontSize($id('fontSelect').value);
+    applyAccentColor(currentAccentColor);
+    var btn = document.querySelector('.save-settings-btn');
+    if (btn) {
+        var old = btn.textContent;
+        btn.textContent = '✅ Сохранено!';
+        setTimeout(function() { btn.textContent = old; }, 1500);
+    }
+}
+function toggleSettings() { $id('settingsPanel').classList.toggle('show'); }
+
+// ==================================================================
+//  КАТЕГОРИИ И СПИСКИ ПРЕПАРАТОВ
+// ==================================================================
+function renderCategories() {
+    var cont = $id('categoriesContainer');
+    var html = '';
+    for (var i = 0; i < categories.length; i++) {
+        var cat = categories[i];
+        var count = 0;
+        for (var j = 0; j < drugsDB.length; j++) {
+            if (drugsDB[j].category === cat.id) count++;
+        }
+        html += '<div class="category-item">' +
+            '<div class="category-header" data-category="' + cat.id + '" role="button">' +
+                '<div class="category-title">' +
+                    '<span class="category-icon">' + cat.icon + '</span>' +
+                    '<span> ' + cat.name + '</span>' +
+                    '<span class="category-count">' + count + '</span>' +
+                '</div>' +
+                '<span class="category-arrow">▼</span>' +
+            '</div>' +
+            '<div class="drug-list" id="category-' + cat.id + '"></div>' +
+        '</div>';
+    }
+    cont.innerHTML = html;
+    for (var k = 0; k < categories.length; k++) renderCategoryDrugs(categories[k].id);
+    if (openCategory) {
+        var el = $id('category-' + openCategory);
+        var h = document.querySelector('[data-category="' + openCategory + '"]');
+        if (el) el.classList.add('show');
+        if (h) h.classList.add('active');
+    }
+}
+
+function renderCategoryDrugs(catId) {
+    var list = [];
+    for (var i = 0; i < drugsDB.length; i++) {
+        if (drugsDB[i].category === catId) list.push(drugsDB[i]);
+    }
+    list.sort(function(a, b) { return a.name.localeCompare(b.name, 'ru'); });
+    var el = $id('category-' + catId);
+    if (!el) return;
+    var html = '';
+    for (var j = 0; j < list.length; j++) {
+        var d = list[j];
+        html += '<div class="drug-option' + (currentDrugId === d.id ? ' selected' : '') + '" data-id="' + d.id + '" role="button">' +
+            '<span class="drug-name">' + d.name + '</span>' +
+            '<span class="drug-dose">' + d.minDose + '–' + d.maxDose + ' ' + (d.unit || 'мг/кг') + '</span>' +
+            (catId === 'reanimation' ? '<span class="reanimation-badge">Реанимация</span>' : '') +
+            '<br><small>' + d.description + '</small>' +
+        '</div>';
+    }
+    el.innerHTML = html;
+}
+
+function toggleCategory(catId) {
+    var el = $id('category-' + catId);
+    var h = document.querySelector('[data-category="' + catId + '"]');
+    if (!el || !h) return;
+    if (openCategory === catId) {
+        el.classList.remove('show');
+        h.classList.remove('active');
+        openCategory = null;
+    } else {
+        if (openCategory) {
+            var pe = $id('category-' + openCategory);
+            var ph = document.querySelector('[data-category="' + openCategory + '"]');
+            if (pe) pe.classList.remove('show');
+            if (ph) ph.classList.remove('active');
+        }
+        el.classList.add('show');
+        h.classList.add('active');
+        openCategory = catId;
+    }
+}
+
+function toggleCategories() {
+    $id('categoriesContainer').classList.toggle('show');
+}
+
+// ==================================================================
+//  ПОИСК
+// ==================================================================
+function searchDrugs() {
+    var input = $id('drugSearch');
+    var box = $id('searchResults');
+    var q = (input.value || '').toLowerCase().trim();
+    if (q.length < 2) { box.classList.remove('show'); return; }
+    var res = [];
+    for (var i = 0; i < drugsDB.length; i++) {
+        var d = drugsDB[i];
+        if (d.name.toLowerCase().indexOf(q) !== -1 ||
+            d.description.toLowerCase().indexOf(q) !== -1) {
+            res.push(d);
+            if (res.length >= 10) break;
+        }
+    }
+    var html = '';
+    if (res.length) {
+        for (var j = 0; j < res.length; j++) {
+            var r = res[j];
+            html += '<div class="search-result-item' + (currentDrugId === r.id ? ' selected' : '') + '" data-id="' + r.id + '" role="button">' +
+                '<span class="search-result-name">' + r.name + '</span>' +
+                '<span class="search-result-cat">' + getCategoryName(r.category) + '</span>' +
+                '<span class="search-result-dose">' + r.minDose + '–' + r.maxDose + ' ' + (r.unit || 'мг/кг') + '</span>' +
+            '</div>';
+        }
+    } else {
+        html = '<div class="search-result-item">Препараты не найдены</div>';
+    }
+    box.innerHTML = html;
+    box.classList.add('show');
+}
+
+function hideSearchResults() {
+    var box = $id('searchResults');
+    if (box) box.classList.remove('show');
+}
+function hideSearchResultsDelayed() {
+    if (searchHideTimer) clearTimeout(searchHideTimer);
+    searchHideTimer = setTimeout(hideSearchResults, 350);
+}
+
+// ==================================================================
+//  ВЫБОР ПРЕПАРАТА
+// ==================================================================
+function selectDrug(id) {
+    var d = null;
+    for (var i = 0; i < drugsDB.length; i++) {
+        if (drugsDB[i].id === id) { d = drugsDB[i]; break; }
+    }
+    if (!d) return;
+    currentDrugId = id;
+    $id('selectedDrugName').textContent = d.name;
+    $id('selectedDrugInfo').style.display = 'flex';
+    $id('drugSearch').value = d.name;
+    hideSearchResults();
+    if (openCategory !== d.category) {
+        if (openCategory) {
+            var pe = $id('category-' + openCategory);
+            var ph = document.querySelector('[data-category="' + openCategory + '"]');
+            if (pe) pe.classList.remove('show');
+            if (ph) ph.classList.remove('active');
+        }
+        var ne = $id('category-' + d.category);
+        var nh = document.querySelector('[data-category="' + d.category + '"]');
+        if (ne && nh) { ne.classList.add('show'); nh.classList.add('active'); openCategory = d.category; }
+    } else {
+        renderCategories();
+    }
+    // подсветка выбранного в списке
+    var opts = document.querySelectorAll('.drug-option');
+    for (var k = 0; k < opts.length; k++) {
+        opts[k].classList.toggle('selected', opts[k].getAttribute('data-id') === id);
+    }
+}
+
+function clearDrugSelection() {
+    currentDrugId = null;
+    $id('selectedDrugInfo').style.display = 'none';
+    $id('drugSearch').value = '';
+    hideSearchResults();
+    renderCategories();
+}
+
+// ==================================================================
+//  РАСЧЁТ ДОЗ
+// ==================================================================
+function getDailyIntakes(freq) {
+    var s = (freq || '').toLowerCase();
+    var m;
+    m = s.match(/(\d+)\s*-\s*(\d+)\s*раз/);        if (m) return parseInt(m[2], 10);
+    m = s.match(/(\d+)\s*раз/);                     if (m) return parseInt(m[1], 10);
+    m = s.match(/каждые\s+(\d+)\s*-\s*(\d+)\s*ч/);  if (m) return Math.max(1, Math.floor(24 / parseInt(m[1], 10)));
+    m = s.match(/каждые\s+(\d+)\s*-\s*(\d+)\s*мин/);if (m) return null;
+    m = s.match(/каждые\s+(\d+)\s*-\s*(\d+)\s*сут/);if (m) return 1;
+    m = s.match(/каждые\s+(\d+)\s*ч/);              if (m) return Math.max(1, Math.floor(24 / parseInt(m[1], 10)));
+    if (/однократно/.test(s)) return 1;
+    if (/перед едой|до еды/.test(s)) return 3;
+    if (/ежедневно/.test(s)) return 1;
+    return null;
+}
+
+function fmtDose(x) {
+    if (!isFinite(x)) return '—';
+    var ax = Math.abs(x);
+    if (ax >= 1000) return x.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    if (ax >= 100) return String(Math.round(x));
+    if (ax >= 10) return x.toFixed(1).replace(/\.0$/, '');
+    if (ax >= 1) return x.toFixed(2).replace(/\.?0+$/, '');
+    if (ax === 0) return '0';
+    if (ax >= 0.01) return x.toFixed(3).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    return x.toPrecision(2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+}
+
+function calculateDose() {
+    var w = parseFloat($id('weight').value);
+    var h = parseFloat($id('height').value);
+    var a = parseFloat($id('age').value);
+    if (!currentDrugId) { showError('Выберите препарат!'); return; }
+    if (!w || !h || !a) { showError('Заполните все поля!'); return; }
+    if (w <= 0 || h <= 0 || a <= 0) { showError('Введите корректные значения!'); return; }
+
+    var d = null;
+    for (var i = 0; i < drugsDB.length; i++) {
+        if (drugsDB[i].id === currentDrugId) { d = drugsDB[i]; break; }
+    }
+    if (!d) return;
+
+    var unit = d.unit || 'мг/кг';
+    var isPerKg = unit.indexOf('/кг') !== -1;
+    var isTitration = unit.indexOf('/мин') !== -1;
+    var isDaily = unit.indexOf('/сут') !== -1;
+    var mn, mx;
+
+    if (isPerKg && !isTitration) {
+        mn = w * d.minDose;
+        mx = w * d.maxDose;
+    } else {
+        // фиксированные дозы (ЕД, МАК, мг/доза) и скорости титрования не умножаем
+        mn = d.minDose;
+        mx = d.maxDose;
+    }
+
+    // дозы вида «0.005 мкг/кг/мин» в базе хранятся в мг/кг/мин — переводим в мкг
+    if (isTitration && unit.indexOf('мкг') === 0 && mx < 1) {
+        mn = mn * 1000;
+        mx = mx * 1000;
+    }
+
+    // после умножения на вес «мг/кг» превращается в «мг» (и т.п.)
+    var dispUnit = (isPerKg && !isTitration) ? unit.replace('/кг', '') : unit;
+
+    var bsa = Math.sqrt(h * w / 3600);
+
+    $id('drugName').textContent = d.name;
+    $id('drugCategory').textContent = getCategoryName(d.category);
+    $id('bsa').textContent = bsa.toFixed(2) + ' м²';
+    $id('avgDose').textContent = fmtDose((mn + mx) / 2) + ' ' + dispUnit;
+    $id('doseRange').textContent = fmtDose(mn) + ' – ' + fmtDose(mx) + ' ' + dispUnit;
+    $id('frequency').textContent = d.frequency;
+
+    var daily;
+    if (isPerKg && !isTitration) {
+        if (isDaily) {
+            daily = fmtDose(mx) + ' ' + dispUnit + ' при «' + d.frequency + '»';
+        } else {
+            var n = getDailyIntakes(d.frequency);
+            if (n) {
+                daily = 'до ~' + fmtDose(mx * n) + ' ' + dispUnit + ' в сутки при «' + d.frequency + '»';
+                if (d.maxDaily) daily += ' | предел по инструкции: ' + fmtDose(d.maxDaily) + ' ' + dispUnit;
+            } else if (d.maxDaily) {
+                daily = fmtDose(d.maxDaily) + ' ' + dispUnit + ' (предел из инструкции)';
+            } else {
+                daily = 'см. инструкцию';
+            }
+        }
+    } else if (isTitration) {
+        daily = 'титрование по эффекту (' + fmtDose(mn) + '–' + fmtDose(mx) + ' ' + unit + ')';
+    } else {
+        daily = d.maxDaily ? fmtDose(d.maxDaily) + ' ' + unit + ' (предел из инструкции)' : 'см. инструкцию';
+    }
+    $id('maxDaily').textContent = daily;
+
+    var warn = '';
+    if (a < 2) warn += '⚠️ Грудной возраст — дозу сверить с протоколом.\n';
+    else if (a < 12) warn += '⚠️ Детский возраст — дозу сверить с протоколом.\n';
+    else if (a > 65) warn += '⚠️ Пожилой возраст — возможна коррекция дозы.\n';
+    if (d.category === 'reanimation') warn += '🚑 Препарат для реанимации! Только для медперсонала!\n';
+    if (d.category === 'narcotic') warn += '⚕️ Наркотическое средство! Особый учёт!\n';
+    warn += '❗ Всегда консультируйтесь с врачом!';
+    $id('warningMessage').textContent = warn;
+
+    $id('resultCard').classList.add('show');
+    hideError();
+}
+
+function showError(msg) {
+    var e = $id('errorMessage');
+    e.textContent = msg;
+    e.classList.add('show');
+    $id('resultCard').classList.remove('show');
+}
+function hideError() { $id('errorMessage').classList.remove('show'); }
+
+// ==================================================================
+//  ОБРАБОТЧИКИ СОБЫТИЙ (делегирование — надёжно на мобильных)
+// ==================================================================
+document.addEventListener('click', function(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var item = t.closest('.search-result-item[data-id]');
+    if (item) { selectDrug(item.getAttribute('data-id')); return; }
+
+    var header = t.closest('.category-header');
+    if (header) { toggleCategory(header.getAttribute('data-category')); return; }
+
+    var drug = t.closest('.drug-option[data-id]');
+    if (drug) { selectDrug(drug.getAttribute('data-id')); return; }
+
+    var color = t.closest('.color-option');
+    if (color) { previewAccentColor(color.getAttribute('data-color')); return; }
+
+    var clear = t.closest('.clear-selection');
+    if (clear) { clearDrugSelection(); return; }
+}, false);
+
+// Страховка для тапов по результатам поиска: срабатывает раньше blur
+document.addEventListener('pointerdown', function(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var item = t.closest('.search-result-item[data-id]');
+    if (item) selectDrug(item.getAttribute('data-id'));
+}, true);
+
+// Кнопки — прямые обработчики
+document.querySelector('.settings-btn').addEventListener('click', toggleSettings);
+document.querySelector('.categories-toggle').addEventListener('click', toggleCategories);
+document.querySelector('.calculate-btn').addEventListener('click', calculateDose);
+document.querySelector('.save-settings-btn').addEventListener('click', saveSettings);
+
+// Поиск
+var searchBox = $id('drugSearch');
+searchBox.addEventListener('input', searchDrugs);
+searchBox.addEventListener('focus', function() {
+    if (searchBox.value.length >= 2) searchDrugs();
+});
+searchBox.addEventListener('blur', hideSearchResultsDelayed);
+document.addEventListener('touchstart', function(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('.search-container')) hideSearchResults();
+}, { passive: true });
+
+// Выпадающие списки настроек
+$id('themeSelect').addEventListener('change', function() { changeTheme(this.value); });
+$id('modeSelect').addEventListener('change', function() { changeMode(this.value); });
+$id('fontSelect').addEventListener('change', function() { changeFontSize(this.value); });
+
+// Enter в числовых полях = расчёт
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && (e.target.id === 'weight' || e.target.id === 'height' || e.target.id === 'age')) {
+        calculateDose();
+    }
+});
+
+
+// ==================================================================
+//  ЯРЛЫК НА РАБОЧИЙ СТОЛ / ЭКРАН «ДОМОЙ»
+// ==================================================================
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+
+function isAppleTouchDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function createShortcut() {
+    var ua = navigator.userAgent || '';
+    var isFile = location.protocol === 'file:';
+
+    if (/Android/i.test(ua)) {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            var dp = deferredPrompt;
+            deferredPrompt = null;
+            dp.userChoice.then(function() {});
+            return;
+        }
+        alert(isFile
+            ? 'На Android ярлык создаёт Chrome:\n\n' +
+              '1. Закройте этот предпросмотр.\n' +
+              '2. В «Мои файлы» найдите файл, удерживайте палец → «Открыть с помощью» → Chrome.\n' +
+              '3. В Chrome нажмите меню ⋮ (три точки справа вверху).\n' +
+              '4. Выберите «Добавить на главный экран» → «Установить» или «Добавить».\n\n' +
+              'Если пункта нет — файл открыт не в Chrome. В Samsung Internet: меню ☰ → «Добавить страницу в» → «На главный экран».'
+            : 'На Android:\n' +
+              'Меню ⋮ (три точки справа вверху) → «Установить приложение» или «Добавить на главный экран» → подтвердите.');
+        return;
+    }
+    if (isAppleTouchDevice()) {
+        alert(isFile
+            ? 'На iPhone/iPad локальный файл Safari полноценно не открывает — нужен адрес в интернете.\n\n' +
+              'Самый простой путь:\n' +
+              '1. Загрузите этот файл на бесплатный хостинг (GitHub Pages, Netlify Drop).\n' +
+              '2. Откройте полученную ссылку в Safari.\n' +
+              '3. Кнопка «Поделиться» (квадрат со стрелкой вверх) → «На экран „Домой“» → «Добавить».\n\n' +
+              'После этого ярлык откроется как приложение: без адресной строки, с иконкой.'
+            : 'На iPhone/iPad:\n' +
+              '1. Нажмите «Поделиться» (квадрат со стрелкой вверх).\n' +
+              '2. Найдите «На экран „Домой“» (если не видно — прокрутите список вправо или нажмите «Изменить»).\n' +
+              '3. «Добавить» — иконка появится на домашнем экране.');
+        return;
+    }
+    try {
+        var content = '[InternetShortcut]\r\nURL=' + location.href + '\r\nIconIndex=0\r\n';
+        var blob = new Blob([content], { type: 'application/octet-stream' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Калькулятор дозировок.url';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 2000);
+        alert('Файл ярлыка скачан в «Загрузки».\n\n' +
+              'Перенесите его на рабочий стол:\n' +
+              '— откройте «Загрузки», найдите «Калькулятор дозировок.url» и перетащите на рабочий стол;\n' +
+              '— либо щёлкните правой кнопкой по самому HTML-файлу → «Отправить» → «Рабочий стол (создать ярлык)».');
+    } catch (e) {
+        alert('Не удалось создать файл ярлыка.\n\nСделайте вручную: щёлкните правой кнопкой по HTML-файлу → «Отправить» → «Рабочий стол (создать ярлык)».');
+    }
+}
+
+// Ярлык
+$id('shortcutBtn').addEventListener('click', createShortcut);
+
+// ==================================================================
+//  ИНИЦИАЛИЗАЦИЯ ЗАВЕРШЕНА — прячем диагностический баннер
+// ==================================================================
+loadSettings();
+renderCategories();
+window.__calcReady = true;
+var diagB = document.getElementById('diagBanner');
+if (diagB) diagB.style.display = 'none';
+
+
+</script>
+</body>
+</html>
